@@ -1,0 +1,731 @@
+[
+ {
+  "id": "tn_001",
+  "title": "Roasted Grain Breakfast Paste (Bsissa)",
+  "description": "Everyday breakfast, all regions. Bsissa flour is sold ready-made in Tunisian and North African shops. It keeps for months and is a favourite energy breakfast during Ramadan (at suhoor).",
+  "ingredients": [
+   "6 tbsp bsissa flour (roasted barley, wheat and chickpea flour with spices)",
+   "3-4 tbsp olive oil",
+   "2 tbsp sugar or honey",
+   "Water or milk to loosen",
+   "Optional: chopped dates, almonds, a pinch of fennel seed"
+  ],
+  "steps": [
+   "Mix the bsissa flour with the sugar in a bowl.",
+   "Stir in the olive oil until the mixture looks like wet sand.",
+   "For a drink, whisk in cold water or milk until smooth and pourable. For a breakfast paste, add just enough to make it spoonable.",
+   "Top with dates or almonds and eat with a spoon."
+  ],
+  "source": "Tunisian Home Kitchen (Breakfast and Breads)"
+ },
+ {
+  "id": "tn_002",
+  "title": "Layered Griddle Flatbread (Mlawi)",
+  "description": "Street food, nationwide. The thinner you stretch the dough, the flakier the layers.",
+  "ingredients": [
+   "250 g fine semolina",
+   "250 g plain flour",
+   "1 tsp salt",
+   "1 tsp sugar",
+   "About 320 ml warm water",
+   "Olive oil (about 6 tbsp) for layering",
+   "Butter or oil for the pan"
+  ],
+  "steps": [
+   "Mix the semolina, flour, salt and sugar. Add the water gradually and knead 10 minutes to a soft, elastic dough.",
+   "Divide into 6 balls, coat with oil, cover and rest 30 minutes.",
+   "On an oiled surface, stretch each ball with oiled hands into a very thin sheet. Fold the sides to the centre, then the top and bottom, to make a square of layers.",
+   "Rest the squares 10 minutes, then flatten each to about 5 mm.",
+   "Cook in a hot, lightly oiled pan 3-4 minutes per side until golden and flaky.",
+   "Eat plain, with honey, or roll around a filling of tuna, egg, harissa and salad."
+  ],
+  "source": "Tunisian Home Kitchen (Breakfast and Breads)"
+ },
+ {
+  "id": "tn_003",
+  "title": "Tunisian Stuffed Fried Bread (Chapati tounsi)",
+  "description": "Mahdia and the Sahel. In Mahdia, chapati is cooked on a griddle and filled with egg and cheese; the fried version is closer to what street stalls sell elsewhere.",
+  "ingredients": [
+   "Dough: 400 g flour, 100 g fine semolina, 7 g dry yeast, 1 tsp sugar, 1 tsp salt, 300 ml warm water, 2 tbsp oil",
+   "Oil for frying",
+   "Filling: 2 cans tuna, 3 hard-boiled eggs, 100 g grated cheese, 2 boiled potatoes, harissa, olives, lemon, salade mechouia"
+  ],
+  "steps": [
+   "Mix the dough ingredients and knead 8 minutes until smooth. Cover and rest 1 hour until doubled.",
+   "Divide into 8 pieces and roll each into a round about 3 mm thick.",
+   "Fry in hot oil one at a time, about 1 minute per side, until puffed and golden. Drain on paper.",
+   "Slit open along one side to make a pocket.",
+   "Spread the inside with harissa, then fill with tuna, sliced egg, potato, cheese, olives and a spoonful of mechouia. Add lemon juice and serve warm."
+  ],
+  "source": "Tunisian Home Kitchen (Breakfast and Breads)"
+ },
+ {
+  "id": "tn_004",
+  "title": "Tunisian Fish Soup with Vermicelli (Chorba hout)",
+  "description": "Coastal towns, Sfax and Bizerte. Remove any bones before serving to children.",
+  "ingredients": [
+   "600 g firm white fish (grouper, mullet or sea bream), in pieces, plus heads and bones if available",
+   "1 onion, finely chopped",
+   "3 garlic cloves",
+   "3 tbsp tomato paste",
+   "1 tbsp harissa",
+   "1 tsp ground cumin",
+   "1 tsp caraway",
+   "1 celery stalk with leaves, chopped",
+   "100 g vermicelli (dwida), broken",
+   "1.8 litres water",
+   "3 tbsp olive oil",
+   "Salt, lemon, chopped parsley"
+  ],
+  "steps": [
+   "If using heads and bones, simmer them 20 minutes in the water, then strain and keep the stock.",
+   "Soften the onion and celery in the oil. Add the garlic, tomato paste, harissa, cumin and caraway and cook 2 minutes.",
+   "Pour in the stock (or water), add salt and simmer 15 minutes.",
+   "Add the vermicelli and cook 5 minutes.",
+   "Slide in the fish pieces and simmer gently 6-8 minutes until they flake.",
+   "Finish with parsley and plenty of lemon juice."
+  ],
+  "source": "Tunisian Home Kitchen (Soups)"
+ },
+ {
+  "id": "tn_005",
+  "title": "Chicken Soup with Pearl Couscous (Chorba mhamsa)",
+  "description": "Family soup, central Tunisia. Chicken must reach 74 C (165 F). Mhamsa thickens the soup as it stands: add hot water when reheating.",
+  "ingredients": [
+   "4 chicken thighs (or 500 g lamb)",
+   "1 onion, grated",
+   "2 tbsp tomato paste",
+   "1 tsp harissa (optional)",
+   "1 tsp ground coriander",
+   "1/2 tsp turmeric",
+   "1 can chickpeas, drained",
+   "150 g mhamsa (large-grain hand-rolled couscous) or pearl couscous",
+   "1.8 litres water",
+   "3 tbsp olive oil",
+   "Salt, pepper",
+   "Fresh coriander or parsley, lemon"
+  ],
+  "steps": [
+   "Brown the chicken and onion in the oil. Add the tomato paste, harissa, coriander and turmeric and cook 2 minutes.",
+   "Add the water, salt and pepper. Simmer 30 minutes.",
+   "Take out the chicken, shred the meat and return it to the pot with the chickpeas.",
+   "Add the mhamsa and simmer 12-15 minutes until tender, stirring now and then so it does not stick.",
+   "Finish with herbs and lemon."
+  ],
+  "source": "Tunisian Home Kitchen (Soups)"
+ },
+ {
+  "id": "tn_006",
+  "title": "Ramadan Barley Soup (Chorba chir)",
+  "description": "Ramadan iftar, northern Tunisia. Served to break the fast, often after a date and a glass of milk.",
+  "ingredients": [
+   "300 g lamb, small cubes",
+   "150 g cracked barley, rinsed",
+   "1 onion, chopped",
+   "2 tbsp tomato paste",
+   "1 tsp harissa",
+   "1 tsp tabil (coriander-caraway spice blend)",
+   "1 celery stalk with leaves, chopped",
+   "1 can chickpeas, drained",
+   "2 litres water",
+   "3 tbsp olive oil",
+   "Salt, fresh mint, lemon"
+  ],
+  "steps": [
+   "Brown the lamb and onion in the oil. Add the tomato paste, harissa and tabil and stir 2 minutes.",
+   "Add the water and salt and simmer 30 minutes.",
+   "Add the barley and celery and cook 30-35 minutes, stirring occasionally, until the barley is soft and the soup is creamy.",
+   "Add the chickpeas for the last 5 minutes. Finish with dried or fresh mint and lemon juice."
+  ],
+  "source": "Tunisian Home Kitchen (Soups)"
+ },
+ {
+  "id": "tn_007",
+  "title": "Sfax Octopus Salad (Slata karnit)",
+  "description": "Sfax and the Kerkennah Islands. Freezing octopus before cooking helps make it tender.",
+  "ingredients": [
+   "1 kg octopus, cleaned (fresh or thawed)",
+   "1 bay leaf",
+   "2 tomatoes, diced",
+   "1 small red onion, finely chopped",
+   "1 green chili, finely chopped",
+   "2 tbsp capers",
+   "Handful of green olives",
+   "4 tbsp olive oil",
+   "Juice of 1 lemon",
+   "1/2 tsp ground caraway",
+   "Parsley, salt"
+  ],
+  "steps": [
+   "Put the octopus in a pot with the bay leaf and no added water. Cover and cook on low heat 45-60 minutes, until a knife slides easily into the thickest part.",
+   "Cool in its juices, then cut into bite-size pieces.",
+   "Mix with the tomato, onion, chili, capers and olives.",
+   "Dress with olive oil, lemon, caraway and salt. Chill 30 minutes and scatter with parsley."
+  ],
+  "source": "Tunisian Home Kitchen (Starters)"
+ },
+ {
+  "id": "tn_008",
+  "title": "Potato and Cheese Brik (Brik bel batata)",
+  "description": "Ramadan starter, all regions. A good brik for guests who do not want a runny egg.",
+  "ingredients": [
+   "6 sheets brik (malsouka) pastry or spring-roll wrappers",
+   "3 medium potatoes, boiled and mashed",
+   "80 g grated cheese (Gruyere or Edam)",
+   "1 small onion, finely chopped and softened in oil",
+   "3 tbsp chopped parsley",
+   "1 egg, beaten",
+   "1/2 tsp black pepper, salt",
+   "Oil for frying",
+   "Lemon wedges"
+  ],
+  "steps": [
+   "Mix the potato, cheese, onion, parsley, beaten egg, pepper and salt.",
+   "Place 2 tablespoons of filling on one side of each sheet. Fold into a triangle or a cigar, sealing the edge with a little water.",
+   "Fry in about 1 cm of hot oil 1-2 minutes per side until golden and crisp.",
+   "Drain on paper and serve hot with lemon."
+  ],
+  "source": "Tunisian Home Kitchen (Starters)"
+ },
+ {
+  "id": "tn_009",
+  "title": "Kerkennah Octopus Couscous (Kosksi bel karnit)",
+  "description": "Kerkennah Islands. Octopus is a staple of the islands, where it is traditionally caught with clay pots.",
+  "ingredients": [
+   "500 g medium couscous",
+   "1 kg octopus, cleaned and cut into pieces",
+   "1 onion, chopped",
+   "4 garlic cloves",
+   "3 tbsp tomato paste",
+   "1-2 tbsp harissa",
+   "1 tsp ground caraway",
+   "1 tsp ground coriander",
+   "2 potatoes, quartered",
+   "1 can chickpeas, drained",
+   "1 hot green chili",
+   "1.5 litres water",
+   "5 tbsp olive oil",
+   "Salt"
+  ],
+  "steps": [
+   "Sear the octopus in a dry pot over medium heat for 10 minutes until it releases its liquid. Add the oil and onion and cook 5 minutes.",
+   "Add the garlic, tomato paste, harissa, caraway and coriander and stir 2 minutes.",
+   "Pour in the water, add salt and the chili and simmer 45 minutes until the octopus is tender.",
+   "Add the potatoes and chickpeas and cook 20 minutes more.",
+   "Steam the couscous over the pot, or place it in a bowl with 1 tbsp oil, cover with an equal volume of boiling broth, leave 5 minutes and fluff.",
+   "Moisten the couscous generously with broth and top with the octopus and potatoes."
+  ],
+  "source": "Tunisian Home Kitchen (Couscous and Pasta)"
+ },
+ {
+  "id": "tn_010",
+  "title": "Spring Couscous with Lamb and Dried Fruit (Borzguen)",
+  "description": "Le Kef, spring festival. Traditionally prepared at the start of spring. It is lightly sweet rather than spicy.",
+  "ingredients": [
+   "500 g medium couscous",
+   "800 g lamb on the bone (shoulder or neck)",
+   "1 onion, quartered",
+   "1 cinnamon stick",
+   "100 g raisins",
+   "8 dates, pitted and halved",
+   "50 g dried apricots",
+   "60 g almonds, toasted",
+   "40 g pine nuts or hazelnuts, toasted",
+   "1 tbsp sugar (optional)",
+   "60 g butter or smen (clarified butter)",
+   "Orange blossom water",
+   "Fresh milk or buttermilk, to serve",
+   "Salt"
+  ],
+  "steps": [
+   "Simmer the lamb with the onion, cinnamon and salt in water to cover for about 1.5 hours, until very tender. Keep the broth.",
+   "Soak the raisins and apricots 20 minutes in warm water.",
+   "Steam the couscous over the simmering broth (or prepare it with hot broth) and work in the butter while hot.",
+   "Fold the raisins, apricots and dates into the couscous with a little orange blossom water and sugar if using.",
+   "Mound the couscous on a platter, place the lamb pieces on top and scatter with the nuts.",
+   "Serve with cold milk or buttermilk to drink alongside."
+  ],
+  "source": "Tunisian Home Kitchen (Couscous and Pasta)"
+ },
+ {
+  "id": "tn_011",
+  "title": "Steamed Square Pasta with Chicken (Nwasser bel djej)",
+  "description": "Tunis and the north. Steaming, as for couscous, gives the pasta its soft texture and lets it absorb the sauce.",
+  "ingredients": [
+   "500 g nwasser (small square dried pasta)",
+   "1 kg chicken pieces",
+   "1 onion, chopped",
+   "3 tbsp tomato paste",
+   "1 tbsp harissa",
+   "1 tsp tabil",
+   "1/2 tsp turmeric",
+   "1 can chickpeas, drained",
+   "1.5 litres water",
+   "4 tbsp olive oil",
+   "Salt, black pepper"
+  ],
+  "steps": [
+   "Brown the chicken and onion in the oil. Add the tomato paste, harissa, tabil and turmeric and cook 2 minutes.",
+   "Add the water, salt and pepper and simmer 35 minutes, until the chicken reaches 74 C (165 F). Add the chickpeas for the last 10 minutes.",
+   "Moisten the nwasser with a little water and oil and steam it over the stew for 20 minutes, breaking up any lumps with a fork halfway.",
+   "No steamer? Boil the nwasser in salted water for 4-5 minutes and drain.",
+   "Toss the nwasser with several ladles of sauce, then top with the chicken and chickpeas."
+  ],
+  "source": "Tunisian Home Kitchen (Couscous and Pasta)"
+ },
+ {
+  "id": "tn_012",
+  "title": "Tunisian Pasta in Red Sauce with Chicken (Makrouna arbi bel djej)",
+  "description": "Everyday family dish. Unlike Italian pasta, Tunisian makrouna is finished in the sauce until well coated and deeply red.",
+  "ingredients": [
+   "400 g pasta (penne, macaroni or bucatini)",
+   "4 chicken thighs",
+   "1 onion, chopped",
+   "3 garlic cloves",
+   "3 tbsp tomato paste",
+   "1 tbsp harissa",
+   "1 tsp paprika",
+   "1/2 tsp caraway",
+   "1 can chickpeas (optional)",
+   "500 ml water",
+   "3 tbsp olive oil",
+   "Salt, pepper, grated cheese"
+  ],
+  "steps": [
+   "Brown the chicken and onion in the oil. Add the garlic, tomato paste, harissa, paprika and caraway and cook 2 minutes.",
+   "Add the water, salt and pepper and simmer 30 minutes until the chicken is cooked through and the sauce is thick and red.",
+   "Cook the pasta in salted water until just al dente. Drain.",
+   "Mix the pasta into the sauce and simmer together 2-3 minutes so it absorbs the flavour.",
+   "Serve topped with the chicken and grated cheese."
+  ],
+  "source": "Tunisian Home Kitchen (Couscous and Pasta)"
+ },
+ {
+  "id": "tn_013",
+  "title": "Sweet Lamb Stew with Prunes and Raisins (Marqa hlouwa)",
+  "description": "Eid and weddings. A sweet counterpoint on the festive table, often served alongside a spicy dish.",
+  "ingredients": [
+   "1 kg lamb shoulder, in large pieces",
+   "2 onions, sliced",
+   "1 cinnamon stick",
+   "1/2 tsp ground ginger",
+   "Pinch of saffron or 1/2 tsp turmeric",
+   "200 g prunes",
+   "80 g raisins",
+   "60 g dried apricots",
+   "2 tbsp sugar or honey",
+   "1 tbsp orange blossom water",
+   "60 g almonds, toasted",
+   "3 tbsp olive oil or butter",
+   "Salt, pepper"
+  ],
+  "steps": [
+   "Brown the lamb and onions in the fat. Add the cinnamon, ginger, saffron, salt and pepper.",
+   "Cover with water and simmer 1.5 hours until the meat is tender.",
+   "Soak the dried fruit in warm water 20 minutes, then add to the pot with the sugar. Cook 20 minutes until the sauce is syrupy.",
+   "Stir in the orange blossom water. Serve topped with toasted almonds."
+  ],
+  "source": "Tunisian Home Kitchen (Stews and Tajines)"
+ },
+ {
+  "id": "tn_014",
+  "title": "Lamb with Peas and Artichokes (Marqa jelbana)",
+  "description": "Spring, Tunis. Rub fresh artichokes with lemon as you trim them so they do not darken.",
+  "ingredients": [
+   "700 g lamb, cubed",
+   "1 onion, chopped",
+   "3 garlic cloves",
+   "2 tbsp tomato paste",
+   "1 tbsp harissa",
+   "1 tsp tabil",
+   "500 g peas (fresh or frozen)",
+   "6 artichoke hearts (fresh, frozen or canned), halved",
+   "2 potatoes, cubed",
+   "750 ml water",
+   "3 tbsp olive oil",
+   "Salt, chopped parsley, lemon"
+  ],
+  "steps": [
+   "Brown the lamb and onion in the oil. Add the garlic, tomato paste, harissa and tabil and cook 2 minutes.",
+   "Add the water and salt and simmer 50 minutes.",
+   "Add the potatoes and artichoke hearts and cook 15 minutes.",
+   "Add the peas and cook 10 minutes more (5 if frozen).",
+   "Finish with parsley and lemon. Serve with bread."
+  ],
+  "source": "Tunisian Home Kitchen (Stews and Tajines)"
+ },
+ {
+  "id": "tn_015",
+  "title": "Slow-Cooked Spinach and Bean Stew (Bkaila)",
+  "description": "Tunisian Jewish tradition, Rosh Hashanah. The long frying of the spinach is the whole dish: be patient and keep the heat low so it darkens without burning.",
+  "ingredients": [
+   "1 kg fresh spinach, washed and dried well",
+   "150 ml olive oil",
+   "700 g beef (shin or brisket), cubed",
+   "250 g dried white beans, soaked overnight (or 2 cans)",
+   "6 garlic cloves, crushed",
+   "2 tsp ground coriander",
+   "1 tbsp dried mint",
+   "1 bunch coriander, chopped",
+   "1.5 litres water",
+   "Salt, pepper"
+  ],
+  "steps": [
+   "Chop the spinach and cook it in the oil in a heavy pot over medium-low heat, stirring often, for 45-60 minutes until it is very dark, almost black, and dry.",
+   "Add the beef, garlic, ground coriander, salt and pepper and stir 5 minutes.",
+   "Add the soaked beans and water. Cover and simmer very gently 2-2.5 hours, stirring occasionally, until the meat and beans are meltingly tender.",
+   "Stir in the dried mint and fresh coriander for the last 15 minutes. If using canned beans, add them for the last 30 minutes only."
+  ],
+  "source": "Tunisian Home Kitchen (Stews and Tajines)"
+ },
+ {
+  "id": "tn_016",
+  "title": "Stuffed Zucchini in White Sauce (Doulma)",
+  "description": "Tunis. A white (no tomato) dish, gentle and fragrant with cinnamon.",
+  "ingredients": [
+   "8 medium zucchini",
+   "400 g minced beef or lamb",
+   "1 onion, grated",
+   "3 tbsp chopped parsley",
+   "1 egg",
+   "2 tbsp rice, rinsed",
+   "1/2 tsp cinnamon, 1/2 tsp black pepper, salt",
+   "Sauce: 1 onion, chopped; 3 tbsp olive oil; 1/2 tsp turmeric; 1 can chickpeas; 600 ml water",
+   "Lemon juice"
+  ],
+  "steps": [
+   "Cut the zucchini into 6 cm sections and hollow them out with a small spoon or corer, leaving a base.",
+   "Mix the meat, grated onion, parsley, egg, rice, cinnamon, pepper and salt. Fill the zucchini.",
+   "For the sauce, soften the onion in the oil with the turmeric, then add the water, chickpeas and salt and bring to a simmer.",
+   "Stand the zucchini in the pot, cover and simmer 40-45 minutes until the filling is cooked through (71 C / 160 F) and the zucchini are tender.",
+   "Finish with lemon juice. Any leftover filling can be rolled into small meatballs and cooked in the sauce."
+  ],
+  "source": "Tunisian Home Kitchen (Stews and Tajines)"
+ },
+ {
+  "id": "tn_017",
+  "title": "Pastry-Wrapped Baked Tajine (Tajine malsouka)",
+  "description": "Festive dish, Tunis. Tunisian tajine is a baked egg dish; this festive version wraps it in crisp pastry.",
+  "ingredients": [
+   "500 g chicken breast or lamb, cooked with 1 onion, 1/2 tsp turmeric and salt, then shredded",
+   "1 can chickpeas, drained",
+   "8 eggs",
+   "150 g grated Gruyere or Parmesan",
+   "100 g fresh cheese (ricotta) or soft cheese",
+   "1 bunch parsley, chopped",
+   "1 tsp black pepper, salt",
+   "10 sheets brik (malsouka) pastry",
+   "60 g melted butter"
+  ],
+  "steps": [
+   "Heat the oven to 180 C (350 F). Butter a round baking dish or cake tin.",
+   "Beat the eggs with the cheeses, parsley, pepper and salt. Fold in the shredded meat and chickpeas.",
+   "Line the dish with 5 pastry sheets, overlapping and hanging over the sides, brushing each with butter.",
+   "Pour in the filling and fold the overhanging pastry over it. Cover with the remaining sheets, buttered, tucking the edges in.",
+   "Bake 45-50 minutes until deep golden and set in the centre. Rest 10 minutes, then cut into wedges."
+  ],
+  "source": "Tunisian Home Kitchen (Stews and Tajines)"
+ },
+ {
+  "id": "tn_018",
+  "title": "Chicken with Green Olives (Marqa zitoun)",
+  "description": "Everyday family dish. Taste before salting at the end: olives add plenty of salt.",
+  "ingredients": [
+   "1 kg chicken pieces",
+   "1 onion, chopped",
+   "3 garlic cloves",
+   "2 tbsp tomato paste",
+   "1 tsp harissa",
+   "1/2 tsp turmeric, 1/2 tsp caraway",
+   "200 g green olives, pitted (blanched 2 minutes to remove excess salt)",
+   "1 lemon, juiced",
+   "500 ml water",
+   "3 tbsp olive oil",
+   "Parsley, salt, pepper"
+  ],
+  "steps": [
+   "Brown the chicken and onion in the oil. Add the garlic, tomato paste, harissa, turmeric and caraway and cook 2 minutes.",
+   "Add the water, a little salt and pepper. Cover and simmer 30 minutes.",
+   "Add the olives and lemon juice and simmer uncovered 10 minutes until the sauce thickens and the chicken reaches 74 C (165 F).",
+   "Scatter with parsley and serve with bread or rice."
+  ],
+  "source": "Tunisian Home Kitchen (Stews and Tajines)"
+ },
+ {
+  "id": "tn_019",
+  "title": "Kerkennah Stuffed Squid (Calamar farci)",
+  "description": "Kerkennah and the coast. Do not overfill, or the squid will split as they cook.",
+  "ingredients": [
+   "8 medium squid, cleaned, tentacles kept",
+   "80 g rice, parboiled 8 minutes",
+   "1 small onion, finely chopped",
+   "2 garlic cloves",
+   "3 tbsp chopped parsley",
+   "1 egg",
+   "40 g grated cheese",
+   "1/2 tsp caraway, pepper, salt",
+   "Sauce: 3 tbsp olive oil, 2 tbsp tomato paste, 1 tsp harissa, 400 g crushed tomatoes, 300 ml water",
+   "Toothpicks"
+  ],
+  "steps": [
+   "Chop the tentacles finely and mix with the rice, onion, garlic, parsley, egg, cheese, caraway, pepper and salt.",
+   "Fill each squid body two-thirds full (the rice swells) and close with a toothpick.",
+   "For the sauce, warm the oil, add the tomato paste and harissa and stir 1 minute, then add the tomatoes, water and salt.",
+   "Lay the squid in the sauce, cover and simmer gently 40 minutes until tender, turning once.",
+   "Remove the toothpicks and serve with the sauce."
+  ],
+  "source": "Tunisian Home Kitchen (Seafood)"
+ },
+ {
+  "id": "tn_020",
+  "title": "Sardine Balls in Tomato Sauce (Kefta sardine)",
+  "description": "Coastal towns. Sardines are cheap and plentiful in Tunisia. Wet your hands when shaping so the mixture does not stick.",
+  "ingredients": [
+   "600 g fresh sardines, scaled, heads and bones removed (or fillets)",
+   "1 small onion, grated",
+   "2 garlic cloves",
+   "3 tbsp chopped parsley",
+   "1 egg",
+   "3 tbsp breadcrumbs",
+   "1 tsp ground cumin, salt, pepper",
+   "Sauce: 3 tbsp olive oil, 2 garlic cloves, 1 tbsp tomato paste, 1 tsp harissa, 400 g crushed tomatoes, 200 ml water"
+  ],
+  "steps": [
+   "Chop the sardine fillets finely with a knife (or pulse briefly in a food processor).",
+   "Mix with the onion, garlic, parsley, egg, breadcrumbs, cumin, salt and pepper. Shape into walnut-size balls and chill 15 minutes.",
+   "For the sauce, warm the oil and garlic, add the tomato paste and harissa, then the tomatoes and water. Simmer 10 minutes.",
+   "Lower the balls into the sauce, cover and simmer 15 minutes without stirring, then turn them gently and cook 5 minutes more.",
+   "Serve with bread or rice."
+  ],
+  "source": "Tunisian Home Kitchen (Seafood)"
+ },
+ {
+  "id": "tn_021",
+  "title": "Date-Filled Semolina Diamonds (Makroudh)",
+  "description": "Kairouan. Kairouan's most famous sweet. They keep a week in an airtight tin.",
+  "ingredients": [
+   "500 g medium semolina",
+   "150 ml olive or vegetable oil (warm)",
+   "1/2 tsp salt",
+   "About 150 ml warm water mixed with 1 tbsp orange blossom water",
+   "Filling: 400 g date paste, 1 tsp cinnamon, 2 tbsp oil, 1 tbsp orange blossom water",
+   "Syrup: 400 g honey (or 300 g sugar + 200 ml water + lemon juice, boiled 8 minutes)",
+   "Oil for frying (or bake)"
+  ],
+  "steps": [
+   "Rub the warm oil into the semolina and salt with your fingers until every grain is coated. Rest 30 minutes.",
+   "Knead the date paste with the cinnamon, oil and orange blossom water until soft. Roll into thin ropes about 1 cm thick.",
+   "Add the water to the semolina little by little and press (do not knead hard) into a soft dough.",
+   "Take a piece of dough, make a long groove in it, lay a date rope inside and close the dough over it. Roll into a log about 3 cm wide and flatten slightly, pressing a pattern on top if you have a makroudh stamp.",
+   "Cut diagonally into diamonds 3 cm long.",
+   "Fry in medium-hot oil until golden, about 3 minutes, or bake at 180 C (350 F) for 25-30 minutes.",
+   "Dip the hot pieces into warm honey or syrup for 1 minute, then drain on a rack."
+  ],
+  "source": "Tunisian Home Kitchen (Sweets and Pastries)"
+ },
+ {
+  "id": "tn_022",
+  "title": "Chickpea Flour Shortbread (Ghraiba homs)",
+  "description": "Eid and family celebrations. Roasted chickpea flour is already cooked, so ghraiba homs needs no baking. Buy it labelled as roasted, not raw chickpea flour.",
+  "ingredients": [
+   "300 g roasted chickpea flour (homs mahmes)",
+   "150 g icing sugar",
+   "150 g butter, softened (or half butter, half neutral oil)",
+   "Pinch of salt",
+   "Optional: 1 tsp vanilla or a little ground cinnamon"
+  ],
+  "steps": [
+   "Sift the roasted chickpea flour and icing sugar together.",
+   "Rub in the soft butter and salt until the mixture holds together when pressed. Add a spoon more butter if it is crumbly.",
+   "Press firmly into small cones, domes or a pan and cut into diamonds.",
+   "Chill at least 1 hour to set. Serve at room temperature."
+  ],
+  "source": "Tunisian Home Kitchen (Sweets and Pastries)"
+ },
+ {
+  "id": "tn_023",
+  "title": "Almond-Filled Ring Cookies (Kaak warka)",
+  "description": "Zaghouan. Zaghouan's speciality, traditionally scented with rose or wild geranium water from the town's own distillers.",
+  "ingredients": [
+   "Dough: 300 g flour, 100 g butter (melted), pinch of salt, about 90 ml water with 1 tbsp rose or geranium water",
+   "Filling: 300 g ground blanched almonds, 200 g icing sugar, 3-4 tbsp rose or geranium water (enough to bind)"
+  ],
+  "steps": [
+   "Mix the flour, melted butter and salt, then add the scented water to make a smooth, firm dough. Rest 30 minutes.",
+   "Mix the almonds and sugar and bind with the scented water into a firm paste. Roll into thin ropes about 1 cm thick.",
+   "Roll the dough very thin and cut into strips about 4 cm wide. Lay an almond rope along each strip and roll the dough around it to enclose. Seal and cut into 12 cm lengths.",
+   "Shape each length into a ring and press the ends together.",
+   "Bake at 160 C (325 F) for 15-20 minutes. They should stay pale: do not let them brown.",
+   "Cool and dust with icing sugar if you like."
+  ],
+  "source": "Tunisian Home Kitchen (Sweets and Pastries)"
+ },
+ {
+  "id": "tn_024",
+  "title": "Almond and Sesame Pastry Triangles (Samsa)",
+  "description": "Tunis, festive tables. Hot pastry into cool syrup keeps them crisp.",
+  "ingredients": [
+   "12 sheets brik (malsouka) pastry or filo, cut in half",
+   "Filling: 200 g ground almonds, 50 g toasted sesame seeds, 100 g sugar, zest of 1 lemon, 1 egg white, 1 tbsp orange blossom water",
+   "50 g melted butter (if baking) or oil for frying",
+   "Syrup: 300 g sugar, 200 ml water, juice of 1/2 lemon, 1 tbsp orange blossom water"
+  ],
+  "steps": [
+   "Make the syrup: boil the sugar, water and lemon juice 8-10 minutes, add the orange blossom water and cool.",
+   "Mix all the filling ingredients into a thick paste.",
+   "Fold each half-sheet lengthwise into a strip, place a teaspoon of filling at one end and fold up into a triangle, like a flag. Seal the end with water.",
+   "Fry in medium-hot oil until golden, or brush with butter and bake at 180 C (350 F) for 15 minutes.",
+   "While still hot, dip in the cool syrup for 30 seconds. Drain and sprinkle with sesame seeds."
+  ],
+  "source": "Tunisian Home Kitchen (Sweets and Pastries)"
+ },
+ {
+  "id": "tn_025",
+  "title": "Aleppo Pine Seed Pudding (Assidat zgougou)",
+  "description": "Mawlid (the Prophet's birthday). The dark pudding under pale custard and a mosaic of nuts is the classic look. Stir without stopping: it sticks easily.",
+  "ingredients": [
+   "500 g zgougou (Aleppo pine seed) paste, sold in Tunisian shops",
+   "1.5 litres water",
+   "150 g plain flour",
+   "200 g sugar",
+   "Custard topping: 750 ml milk, 3 egg yolks, 100 g sugar, 3 tbsp cornflour, 1 tsp vanilla",
+   "To decorate: almonds, pistachios, hazelnuts, pine nuts, sugared almonds"
+  ],
+  "steps": [
+   "Mix the zgougou paste with the water, then pour through a fine sieve or cloth, pressing well. Discard the husks.",
+   "Whisk the flour into the strained liquid until smooth, then add the sugar.",
+   "Cook over medium heat, stirring constantly with a wooden spoon, about 30-40 minutes until thick, glossy and coating the spoon heavily.",
+   "Pour into bowls or glasses, filling them two-thirds full. Cool until set.",
+   "For the custard, whisk the yolks, sugar and cornflour with a little milk. Heat the rest of the milk, pour it onto the yolks, return to the pan and stir until thick. Add the vanilla and cool slightly.",
+   "Pour a layer of custard over each bowl. Chill, then decorate generously with nuts."
+  ],
+  "source": "Tunisian Home Kitchen (Sweets and Pastries)"
+ },
+ {
+  "id": "tn_026",
+  "title": "Hazelnut Cream Pudding (Bouza bel bondok)",
+  "description": "Ramadan and Mawlid. Bouza is also made with sorghum or with mixed nuts. Contains nuts: tell guests with allergies.",
+  "ingredients": [
+   "150 g hazelnuts, roasted and skinned",
+   "1 litre milk",
+   "4 tbsp cornflour",
+   "120 g sugar",
+   "1 tsp vanilla",
+   "To decorate: chopped hazelnuts or pistachios"
+  ],
+  "steps": [
+   "Grind the hazelnuts very finely in a blender until they turn into a paste.",
+   "Blend the paste with the milk, then strain through a fine sieve, pressing well.",
+   "Whisk in the cornflour and sugar until smooth.",
+   "Cook over medium heat, stirring constantly, until thick, about 10 minutes. Stir in the vanilla.",
+   "Pour into glasses, cool and chill at least 2 hours. Decorate with nuts."
+  ],
+  "source": "Tunisian Home Kitchen (Sweets and Pastries)"
+ },
+ {
+  "id": "tn_027",
+  "title": "Scented Milk Pudding (Mhalbia)",
+  "description": "Ramadan desserts. Add the flower water off the heat so its scent does not cook away.",
+  "ingredients": [
+   "1 litre milk",
+   "70 g rice flour (or 60 g cornflour)",
+   "120 g sugar",
+   "1-2 tbsp rose or geranium water",
+   "To decorate: pistachios, almonds, a few dried rose petals"
+  ],
+  "steps": [
+   "Whisk the rice flour with 200 ml of the cold milk until smooth.",
+   "Heat the remaining milk with the sugar. When hot, whisk in the flour mixture.",
+   "Cook, stirring constantly, 8-10 minutes until thick and creamy.",
+   "Off the heat, stir in the rose or geranium water.",
+   "Pour into bowls, cool and chill. Decorate with nuts and petals before serving."
+  ],
+  "source": "Tunisian Home Kitchen (Sweets and Pastries)"
+ },
+ {
+  "id": "tn_028",
+  "title": "Sweet Couscous with Dates and Pomegranate (Mesfouf)",
+  "description": "Ramadan suhoor and winter breakfasts. A sweet, light way to eat couscous. Some families use fresh grapes or raisins instead of pomegranate.",
+  "ingredients": [
+   "300 g fine couscous",
+   "40 g butter",
+   "60 g sugar",
+   "8 dates, pitted and chopped",
+   "Seeds of 1 pomegranate",
+   "50 g almonds or pistachios, toasted and chopped",
+   "1-2 tbsp orange blossom water",
+   "Milk, to serve (optional)"
+  ],
+  "steps": [
+   "Steam the couscous over boiling water for 15 minutes, or put it in a bowl, pour over an equal volume of boiling water, cover 5 minutes and fluff.",
+   "While hot, work in the butter, sugar and orange blossom water, rubbing out any lumps with a fork.",
+   "Fold in the dates and half the nuts.",
+   "Pile into bowls, top with pomegranate seeds and the remaining nuts.",
+   "Serve as it is or with a glass of cold milk poured over."
+  ],
+  "source": "Tunisian Home Kitchen (Sweets and Pastries)"
+ },
+ {
+  "id": "tn_029",
+  "title": "Whole Lemon Lemonade (Citronnade)",
+  "description": "Summer, cafes nationwide. Using the whole lemon gives the creamy, slightly bitter flavour of Tunisian cafe citronnade.",
+  "ingredients": [
+   "3 unwaxed lemons",
+   "150-200 g sugar",
+   "1.2 litres cold water",
+   "1 tbsp orange blossom water (optional)",
+   "Ice, fresh mint"
+  ],
+  "steps": [
+   "Wash the lemons well, cut off the ends and cut into chunks, removing the seeds.",
+   "Blend the lemons (peel and all) with the sugar and half the water until very smooth.",
+   "Leave 30 minutes so the peel releases its oils, then strain through a fine sieve, pressing.",
+   "Add the remaining water and the orange blossom water. Taste and adjust the sugar.",
+   "Chill well and serve over ice with mint."
+  ],
+  "source": "Tunisian Home Kitchen (Drinks and Condiments)"
+ },
+ {
+  "id": "tn_030",
+  "title": "Mint Tea with Pine Nuts (Thé aux pignons)",
+  "description": "After meals, especially in Tunis and Sidi Bou Said. Tea with pine nuts is the classic offering in the cafes of Sidi Bou Said.",
+  "ingredients": [
+   "2 tsp gunpowder green tea",
+   "750 ml water",
+   "Large handful of fresh mint",
+   "3-4 tbsp sugar",
+   "3 tbsp pine nuts (or almonds), lightly toasted"
+  ],
+  "steps": [
+   "Bring the water to the boil. Rinse the tea with a splash of boiling water and discard it.",
+   "Add the tea and the rest of the water to a teapot. Steep 3 minutes.",
+   "Add the mint and sugar, stir and steep 2 minutes more.",
+   "Pour from a height into small glasses to make a light foam.",
+   "Float a spoonful of pine nuts in each glass."
+  ],
+  "source": "Tunisian Home Kitchen (Drinks and Condiments)"
+ },
+ {
+  "id": "tn_031",
+  "title": "Fermented Onion and Chili Paste (Hrous)",
+  "description": "Southern Tunisia, Gabes and Djerba. Safety: onion or garlic stored under oil at room temperature can grow dangerous bacteria. Keep hrous salted as above, in the fridge, and always use a clean spoon.",
+  "ingredients": [
+   "1 kg red onions, thinly sliced",
+   "60 g coarse salt",
+   "4 tbsp ground mild red chili (or paprika) plus 1-2 tsp hot chili, to taste",
+   "1 tsp turmeric",
+   "1 tbsp ground coriander",
+   "1 tsp ground caraway",
+   "1 tsp dried rose petals, ground (optional)",
+   "Olive oil to cover"
+  ],
+  "steps": [
+   "Toss the onions with the salt and leave in a colander 24 hours to release their water. Squeeze very well.",
+   "Mix the squeezed onions with all the spices and pound or pulse into a coarse paste.",
+   "Pack into a very clean jar, pressing out air pockets, and cover with a layer of olive oil.",
+   "Keep in the fridge and wait 2 weeks before using, topping up the oil after each use. Use within 2 months.",
+   "Use a spoonful in stews, couscous, eggs or soups in place of harissa."
+  ],
+  "source": "Tunisian Home Kitchen (Drinks and Condiments)"
+ }
+]

@@ -1,0 +1,15 @@
+{"id": "q01", "mode": "name", "query": "makroud", "relevant": {"tn_021": 3}}
+{"id": "q02", "mode": "name", "query": "borzgen", "relevant": {"tn_010": 3}}
+{"id": "q03", "mode": "name", "query": "octopus couscous", "relevant": {"tn_009": 3, "tn_007": 1}}
+{"id": "q04", "mode": "name", "query": "tunisian fish soup", "relevant": {"tn_004": 3}}
+{"id": "q05", "mode": "name", "query": "lablabi", "relevant": {"spicy_tunisian_food_011": 3}}
+{"id": "q06", "mode": "name", "query": "shakshuka", "relevant": {"spicy_tunisian_food_015": 3}}
+{"id": "q07", "mode": "name", "query": "spicy lentil soup", "relevant": {"spicy_tunisian_food_014": 3}}
+{"id": "q08", "mode": "name", "query": "kamounia beef", "relevant": {"spicy_tunisian_food_024": 3}}
+{"id": "q09", "mode": "name", "query": "sweet couscous with dates", "relevant": {"tn_028": 3}}
+{"id": "q10", "mode": "name", "query": "brik with tuna and egg", "relevant": {"spicy_tunisian_food_009": 3, "tn_008": 1}}
+{"id": "q11", "mode": "ingredients", "ingredients": ["octopus", "tomato", "onion"], "relevant": {"tn_007": 2, "tn_009": 3}}
+{"id": "q12", "mode": "ingredients", "ingredients": ["spinach", "white beans", "beef"], "relevant": {"tn_015": 3}}
+{"id": "q13", "mode": "ingredients", "ingredients": ["lentils", "onion", "harissa", "cumin"], "relevant": {"spicy_tunisian_food_014": 3}}
+{"id": "q14", "mode": "ingredients", "ingredients": ["milk", "rice flour", "rose water"], "relevant": {"tn_027": 3}}
+{"id": "q15", "mode": "ingredients", "ingredients": ["chickpeas", "bread", "harissa", "cumin"], "relevant": {"spicy_tunisian_food_011": 3}, "human_scores": {"faithfulness": 5, "relevance": 5, "constraint_adherence": 4, "completeness": 4}}

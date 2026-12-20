@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.venv/
+venv/
+.pytest_cache/
+reports/
+qdrant_local/
+data/extracted/*.progress.json
