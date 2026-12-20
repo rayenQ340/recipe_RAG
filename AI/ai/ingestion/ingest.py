@@ -21,6 +21,7 @@ from ai.config import Settings, get_settings
 from ai.knowledge_base.qdrant_setup import create_sync_client, ensure_collection, recipe_to_point
 from ai.rag.documents import recipe_text
 from ai.rag.embeddings import Embedder
+from ai.knowledge_base.metadata import enrich
 from ai.rag.ingredients import normalize_list
 
 
@@ -39,10 +40,10 @@ def load_recipes(files: list[Path]) -> Iterator[dict]:
 
 
 def prepare(raw: dict) -> dict:
-    """Adds the normalized ingredient names used by ingredient search."""
+    """Adds the normalized ingredient names used by ingredient search, and the metadata (book, category...)."""
     names = raw.get("ingredient_names") or raw["ingredients"]
-    return {**raw, "description": raw.get("description", ""), "source": raw.get("source", ""),
-            "ingredients_normalized": normalize_list(names)}
+    return enrich({**raw, "description": raw.get("description", ""), "source": raw.get("source", ""),
+                   "ingredients_normalized": normalize_list(names)})
 
 
 def batched(items: Iterator[dict], size: int) -> Iterator[list[dict]]:

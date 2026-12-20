@@ -58,6 +58,7 @@ def test_name_search_survives_typos(client):
     result = client.post("/search", json={"mode": "name", "query": "makroud"}).json()
     ids = [r["id"] for r in result["recipes"]]
     assert "tn_021" in ids[:3]
+    assert result["trace"] == ["retrieve", "rerank", "select_context", "generate", "check"]  # the LangGraph path
     assert result["answer"]["source_recipe_ids"][0] in ids  # grounded in the retrieved recipes
 
 
@@ -89,3 +90,37 @@ def test_a_single_ingredient_finds_dishes_using_it(client):
     assert all("egg" in " ".join(r["matched_ingredients"]) for r in result["recipes"])
     assert result["answer"]["no_match"] is False
     print([r["title"] for r in result["recipes"]])
+
+
+def test_recipes_carry_metadata_for_citations(client):
+    recipe = client.get("/recipes/spicy_tunisian_food_014").json()
+    assert recipe["book"] == "Spicy Tunisian Food" and recipe["pages"] and recipe["category"] == "soup"
+    assert recipe["vegetarian"] and recipe["heat"] == 2 and recipe["time_minutes"] == 45
+    makroudh = client.get("/recipes/tn_021").json()
+    assert (makroudh["local_name"], makroudh["chapter"], makroudh["pages"]) == ("Makroudh", "Sweets and Pastries", "14")
+
+
+def test_facets_count_categories_and_books(client):
+    facets = client.get("/recipes/facets").json()
+    books = {f["value"]: f["count"] for f in facets["books"]}
+    assert books == {"Spicy Tunisian Food": 51, "Tunisian Home Kitchen": 31}
+    assert sum(f["count"] for f in facets["categories"]) == 82
+    assert {"soup", "dessert", "couscous"} <= {f["value"] for f in facets["categories"]}
+
+
+def test_filters_apply_to_every_retriever(client):
+    by_name = client.post("/search", json={"mode": "name", "query": "couscous",
+                                           "filters": {"vegetarian": True}}).json()
+    assert by_name["recipes"] and all(r["vegetarian"] for r in by_name["recipes"])
+    by_ingredients = client.post("/search", json={"mode": "ingredients", "ingredients": ["lentils", "onion"],
+                                                  "filters": {"category": "soup", "max_time_minutes": 60}}).json()
+    assert by_ingredients["recipes"]
+    assert all(r["category"] == "soup" and r["time_minutes"] <= 60 for r in by_ingredients["recipes"])
+
+
+def test_answers_cite_their_sources(client):
+    result = client.post("/search", json={"mode": "name", "query": "makroudh"}).json()
+    first = result["recipes"][0]
+    assert result["answer"]["steps"] == ["Cook it [1]."]
+    assert result["citations"][0]["number"] == 1 and result["citations"][0]["recipe_id"] == first["id"]
+    assert result["citations"][0]["text"].startswith(first["book"])

@@ -7,16 +7,44 @@ import logging
 
 from pydantic import ValidationError
 from qdrant_client import AsyncQdrantClient
-from qdrant_client.models import Direction, FieldCondition, Filter, MatchAny, OrderBy, Record, ScoredPoint
+from collections import Counter
+
+from qdrant_client.models import (Direction, FieldCondition, Filter, MatchAny, MatchValue, OrderBy, Range, Record,
+                                  ScoredPoint)
 
 from ai.knowledge_base.qdrant_setup import point_id
 from ai.rag.ingredients import compare_ingredients, ingredient_fit, search_terms
-from ai.schemas import Recipe
+from ai.schemas import Facet, Facets, Recipe, SearchFilters
 
 logger = logging.getLogger(__name__)
 
 MAX_INGREDIENT_SCAN = 2000  # recipes sharing an ingredient that are read, then ranked in Python
 PAGE_SIZE = 1000
+
+
+FILTER_FIELDS = ["category", "book", "vegetarian", "heat", "time_minutes"]
+
+
+def to_qdrant_filter(filters: SearchFilters | None) -> list[FieldCondition]:
+    """The metadata filters as Qdrant conditions (all must match). Same rules as SearchFilters.matches."""
+    if filters is None:
+        return []
+    conditions = []
+    if filters.category is not None:
+        conditions.append(FieldCondition(key="category", match=MatchValue(value=filters.category)))
+    if filters.book is not None:
+        conditions.append(FieldCondition(key="book", match=MatchValue(value=filters.book)))
+    if filters.vegetarian is not None:
+        conditions.append(FieldCondition(key="vegetarian", match=MatchValue(value=filters.vegetarian)))
+    if filters.max_heat is not None:
+        conditions.append(FieldCondition(key="heat", range=Range(lte=filters.max_heat)))
+    if filters.max_time_minutes is not None:
+        conditions.append(FieldCondition(key="time_minutes", range=Range(lte=filters.max_time_minutes)))
+    return conditions
+
+
+def _where(*conditions: FieldCondition) -> Filter | None:
+    return Filter(must=list(conditions)) if conditions else None
 
 
 def _to_recipe(point: Record | ScoredPoint) -> Recipe | None:
@@ -60,17 +88,27 @@ class RecipeStore:
             return 0
         return (await self._client.count(self._collection, exact=True)).count
 
-    async def list_titles(self) -> list[tuple[str, str]]:
-        """(recipe_id, title) of every recipe, for the fuzzy title search."""
+    async def list_titles(self) -> list[tuple[str, str, dict]]:
+        """(recipe_id, title, filter fields) of every recipe, for the fuzzy title search."""
         titles, offset = [], None
         while True:
             points, offset = await self._client.scroll(
                 self._collection, limit=PAGE_SIZE, offset=offset,
-                with_payload=["recipe_id", "title"], with_vectors=False,
+                with_payload=["recipe_id", "title", *FILTER_FIELDS], with_vectors=False,
             )
-            titles += [(p.payload["recipe_id"], p.payload["title"]) for p in points]
+            titles += [(p.payload["recipe_id"], p.payload["title"],
+                        {k: p.payload.get(k) for k in FILTER_FIELDS}) for p in points]
             if offset is None:
                 return titles
+
+    async def facets(self) -> Facets:
+        """Every category and book, with its number of recipes (for the filter menus)."""
+        categories, books = Counter(), Counter()
+        for _id, _title, meta in await self.list_titles():
+            categories[meta.get("category") or "other"] += 1
+            books[meta.get("book") or "unknown"] += 1
+        as_facets = lambda counts: [Facet(value=v, count=n) for v, n in sorted(counts.items())]
+        return Facets(categories=as_facets(categories), books=as_facets(books))
 
     # ---------------------------------------------------------------- writes
     async def add_view(self, recipe_id: str) -> None:
@@ -80,14 +118,17 @@ class RecipeStore:
                                            points=[point_id(recipe_id)])
 
     # ---------------------------------------------------------------- searches
-    async def vector_search(self, query_vector: list[float], limit: int) -> list[tuple[str, float]]:
-        """Semantic search: nearest recipe embeddings (cosine similarity)."""
+    async def vector_search(self, query_vector: list[float], limit: int,
+                            filters: SearchFilters | None = None) -> list[tuple[str, float]]:
+        """Semantic search: nearest recipe embeddings (cosine similarity), among recipes matching the filters."""
         response = await self._client.query_points(
             self._collection, query=query_vector, limit=limit, with_payload=["recipe_id"],
+            query_filter=_where(*to_qdrant_filter(filters)),
         )
         return [(p.payload["recipe_id"], p.score) for p in response.points]
 
-    async def ingredient_overlap_search(self, ingredients: list[str], limit: int) -> list[tuple[str, float]]:
+    async def ingredient_overlap_search(self, ingredients: list[str], limit: int,
+                                        filters: SearchFilters | None = None) -> list[tuple[str, float]]:
         """
         Recipes sharing the most ingredients with the user's (normalized) list.
         1. Qdrant keeps the recipes having ANY word of them ("lentil" finds "brown lentil").
@@ -96,7 +137,8 @@ class RecipeStore:
         """
         points, _ = await self._client.scroll(
             self._collection,
-            scroll_filter=Filter(must=[FieldCondition(key="ingredient_terms", match=MatchAny(any=search_terms(ingredients)))]),
+            scroll_filter=_where(FieldCondition(key="ingredient_terms", match=MatchAny(any=search_terms(ingredients))),
+                                 *to_qdrant_filter(filters)),
             limit=MAX_INGREDIENT_SCAN, with_payload=["recipe_id", "ingredients_normalized"], with_vectors=False,
         )
         ranked = []

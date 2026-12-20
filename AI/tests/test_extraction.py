@@ -33,7 +33,8 @@ def test_recipe_file_format_and_slugs():
     recipes = to_recipe_file([{"title": "Beef Stew", "local_name": "Kamounia", "ingredients": ["beef"],
                                "steps": ["Cook."], "pages": "3-5"}], Path("411fd3d1-Spicy_Food (1).pdf"), "llm")
     assert recipes[0]["id"] == "spicy_food_001" and recipes[0]["title"] == "Beef Stew (Kamounia)"
-    assert recipes[0]["source"].endswith("pages 3-5 (llm)")
+    assert recipes[0]["book"] == "Spicy Food" and recipes[0]["pages"] == "3-5"
+    assert recipes[0]["source"] == "Spicy Food (llm)"
     assert book_slug(Path("e2d42e60-tunisian-cookbook-enjoy-2nbsped-979.pdf")) == "tunisian_cookbook_enjoy"
 
 

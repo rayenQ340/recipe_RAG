@@ -1,15 +1,54 @@
-{"id": "q01", "mode": "name", "query": "makroud", "relevant": {"tn_021": 3}}
-{"id": "q02", "mode": "name", "query": "borzgen", "relevant": {"tn_010": 3}}
-{"id": "q03", "mode": "name", "query": "octopus couscous", "relevant": {"tn_009": 3, "tn_007": 1}}
-{"id": "q04", "mode": "name", "query": "tunisian fish soup", "relevant": {"tn_004": 3}}
-{"id": "q05", "mode": "name", "query": "lablabi", "relevant": {"spicy_tunisian_food_011": 3}}
-{"id": "q06", "mode": "name", "query": "shakshuka", "relevant": {"spicy_tunisian_food_015": 3}}
-{"id": "q07", "mode": "name", "query": "spicy lentil soup", "relevant": {"spicy_tunisian_food_014": 3}}
-{"id": "q08", "mode": "name", "query": "kamounia beef", "relevant": {"spicy_tunisian_food_024": 3}}
-{"id": "q09", "mode": "name", "query": "sweet couscous with dates", "relevant": {"tn_028": 3}}
-{"id": "q10", "mode": "name", "query": "brik with tuna and egg", "relevant": {"spicy_tunisian_food_009": 3, "tn_008": 1}}
-{"id": "q11", "mode": "ingredients", "ingredients": ["octopus", "tomato", "onion"], "relevant": {"tn_007": 2, "tn_009": 3}}
-{"id": "q12", "mode": "ingredients", "ingredients": ["spinach", "white beans", "beef"], "relevant": {"tn_015": 3}}
-{"id": "q13", "mode": "ingredients", "ingredients": ["lentils", "onion", "harissa", "cumin"], "relevant": {"spicy_tunisian_food_014": 3}}
-{"id": "q14", "mode": "ingredients", "ingredients": ["milk", "rice flour", "rose water"], "relevant": {"tn_027": 3}}
-{"id": "q15", "mode": "ingredients", "ingredients": ["chickpeas", "bread", "harissa", "cumin"], "relevant": {"spicy_tunisian_food_011": 3}, "human_scores": {"faithfulness": 5, "relevance": 5, "constraint_adherence": 4, "completeness": 4}}
+{"id": "q01", "type": "typo", "mode": "name", "query": "makroud", "relevant": {"tn_021": 3}}
+{"id": "q02", "type": "typo", "mode": "name", "query": "borzgen", "relevant": {"tn_010": 3}}
+{"id": "q03", "type": "description", "mode": "name", "query": "octopus couscous", "relevant": {"tn_009": 3, "tn_007": 1}}
+{"id": "q04", "type": "exact", "mode": "name", "query": "tunisian fish soup", "relevant": {"tn_004": 3}}
+{"id": "q05", "type": "local_name", "mode": "name", "query": "lablabi", "relevant": {"spicy_tunisian_food_011": 3}}
+{"id": "q06", "type": "typo", "mode": "name", "query": "shakshuka", "relevant": {"spicy_tunisian_food_015": 3}}
+{"id": "q07", "type": "exact", "mode": "name", "query": "spicy lentil soup", "relevant": {"spicy_tunisian_food_014": 3}}
+{"id": "q08", "type": "local_name", "mode": "name", "query": "kamounia beef", "relevant": {"spicy_tunisian_food_024": 3}}
+{"id": "q09", "type": "description", "mode": "name", "query": "sweet couscous with dates", "relevant": {"tn_028": 3}}
+{"id": "q10", "type": "description", "mode": "name", "query": "brik with tuna and egg", "relevant": {"spicy_tunisian_food_009": 3, "tn_008": 1}}
+{"id": "q11", "type": "ingredients", "mode": "ingredients", "ingredients": ["octopus", "tomato", "onion"], "relevant": {"tn_007": 2, "tn_009": 3}}
+{"id": "q12", "type": "ingredients", "mode": "ingredients", "ingredients": ["spinach", "white beans", "beef"], "relevant": {"tn_015": 3}}
+{"id": "q13", "type": "ingredients", "mode": "ingredients", "ingredients": ["lentils", "onion", "harissa", "cumin"], "relevant": {"spicy_tunisian_food_014": 3}}
+{"id": "q14", "type": "ingredients", "mode": "ingredients", "ingredients": ["milk", "rice flour", "rose water"], "relevant": {"tn_027": 3}}
+{"id": "q15", "type": "ingredients", "mode": "ingredients", "ingredients": ["chickpeas", "bread", "harissa", "cumin"], "relevant": {"spicy_tunisian_food_011": 3}, "human_scores": {"faithfulness": 5, "relevance": 5, "constraint_adherence": 4, "completeness": 4}}
+{"id": "q16", "type": "exact", "mode": "name", "query": "harissa roast chicken", "relevant": {"spicy_tunisian_food_025": 3}}
+{"id": "q17", "type": "exact", "mode": "name", "query": "stuffed squid", "relevant": {"tn_019": 3, "spicy_tunisian_food_036": 1}}
+{"id": "q18", "type": "exact", "mode": "name", "query": "mint tea with pine nuts", "relevant": {"tn_030": 3}}
+{"id": "q19", "type": "exact", "mode": "name", "query": "chickpea flour shortbread", "relevant": {"tn_022": 3}}
+{"id": "q20", "type": "exact", "mode": "name", "query": "fish couscous", "relevant": {"spicy_tunisian_food_040": 3, "tn_009": 1}}
+{"id": "q21", "type": "local_name", "mode": "name", "query": "ojja merguez", "relevant": {"spicy_tunisian_food_016": 3, "spicy_tunisian_food_017": 1}}
+{"id": "q22", "type": "local_name", "mode": "name", "query": "mloukhiya", "relevant": {"spicy_tunisian_food_030": 3}}
+{"id": "q23", "type": "local_name", "mode": "name", "query": "kafteji", "relevant": {"spicy_tunisian_food_018": 3}}
+{"id": "q24", "type": "local_name", "mode": "name", "query": "kabkabou", "relevant": {"spicy_tunisian_food_037": 3}}
+{"id": "q25", "type": "local_name", "mode": "name", "query": "mechouia", "relevant": {"spicy_tunisian_food_005": 3}}
+{"id": "q26", "type": "local_name", "mode": "name", "query": "bkaila", "relevant": {"tn_015": 3}}
+{"id": "q27", "type": "local_name", "mode": "name", "query": "assida zgougou", "relevant": {"tn_025": 3}}
+{"id": "q28", "type": "local_name", "mode": "name", "query": "chorba frik", "relevant": {"spicy_tunisian_food_013": 3, "spicy_tunisian_food_012": 1}}
+{"id": "q29", "type": "typo", "mode": "name", "query": "fricase", "relevant": {"spicy_tunisian_food_019": 3}}
+{"id": "q30", "type": "typo", "mode": "name", "query": "mhalabia", "relevant": {"tn_027": 3}}
+{"id": "q31", "type": "typo", "mode": "name", "query": "citronade", "relevant": {"tn_029": 3}}
+{"id": "q32", "type": "typo", "mode": "name", "query": "kaak warqa", "relevant": {"tn_023": 3}}
+{"id": "q33", "type": "description", "mode": "name", "query": "something sweet with almonds and syrup", "relevant": {"tn_024": 3, "tn_023": 2, "tn_028": 1}}
+{"id": "q34", "type": "description", "mode": "name", "query": "spicy fried street food sandwich", "relevant": {"spicy_tunisian_food_019": 3, "spicy_tunisian_food_020": 2}}
+{"id": "q35", "type": "description", "mode": "name", "query": "lamb stew with chickpeas", "relevant": {"spicy_tunisian_food_026": 3, "spicy_tunisian_food_012": 1, "spicy_tunisian_food_039": 1}}
+{"id": "q36", "type": "description", "mode": "name", "query": "festive sweet meat dish with prunes", "relevant": {"tn_013": 3}}
+{"id": "q37", "type": "description", "mode": "name", "query": "creamy milk pudding", "relevant": {"tn_027": 3, "tn_026": 2, "tn_025": 1}}
+{"id": "q38", "type": "description", "mode": "name", "query": "hot sauce made from dried chilies", "relevant": {"spicy_tunisian_food_001": 3, "tn_031": 1}}
+{"id": "q39", "type": "description", "mode": "name", "query": "breakfast paste with olive oil and honey", "relevant": {"tn_001": 3}}
+{"id": "q40", "type": "ingredients", "mode": "ingredients", "ingredients": ["eggs", "merguez", "tomato"], "relevant": {"spicy_tunisian_food_016": 3, "spicy_tunisian_food_015": 1}}
+{"id": "q41", "type": "ingredients", "mode": "ingredients", "ingredients": ["shrimp", "tomato", "eggs"], "relevant": {"spicy_tunisian_food_017": 3}}
+{"id": "q42", "type": "ingredients", "mode": "ingredients", "ingredients": ["eggplant", "garlic", "tomato"], "relevant": {"spicy_tunisian_food_047": 3}}
+{"id": "q43", "type": "ingredients", "mode": "ingredients", "ingredients": ["cauliflower", "harissa"], "relevant": {"spicy_tunisian_food_045": 3, "spicy_tunisian_food_050": 1}}
+{"id": "q44", "type": "ingredients", "mode": "ingredients", "ingredients": ["sardines", "garlic", "lemon"], "relevant": {"spicy_tunisian_food_035": 3, "tn_020": 2}}
+{"id": "q45", "type": "ingredients", "mode": "ingredients", "ingredients": ["potato", "tuna", "eggs", "capers"], "relevant": {"spicy_tunisian_food_010": 3, "spicy_tunisian_food_020": 1, "spicy_tunisian_food_019": 1}}
+{"id": "q46", "type": "ingredients", "mode": "ingredients", "ingredients": ["couscous", "dates", "almonds"], "relevant": {"tn_028": 3, "tn_010": 2}}
+{"id": "q47", "type": "ingredients", "mode": "ingredients", "ingredients": ["lamb", "peas", "artichokes"], "relevant": {"tn_014": 3}}
+{"id": "q48", "type": "ingredients", "mode": "ingredients", "ingredients": ["hazelnuts", "milk", "sugar"], "relevant": {"tn_026": 3, "tn_025": 1}}
+{"id": "q49", "type": "filtered", "mode": "name", "query": "couscous", "relevant": {"spicy_tunisian_food_044": 3, "tn_028": 1}, "filters": {"vegetarian": true}}
+{"id": "q50", "type": "filtered", "mode": "ingredients", "ingredients": ["chickpeas", "harissa", "cumin"], "relevant": {"spicy_tunisian_food_046": 3, "spicy_tunisian_food_051": 3, "spicy_tunisian_food_044": 1}, "filters": {"vegetarian": true}}
+{"id": "q51", "type": "filtered", "mode": "name", "query": "soup", "relevant": {"spicy_tunisian_food_014": 3, "tn_004": 2, "tn_005": 2}, "filters": {"max_time_minutes": 60}}
+{"id": "q52", "type": "filtered", "mode": "name", "query": "fish", "relevant": {"tn_004": 3, "tn_020": 3, "tn_019": 2, "tn_009": 1}, "filters": {"max_heat": 2}}
+{"id": "q53", "type": "filtered", "mode": "ingredients", "ingredients": ["eggs", "potato"], "relevant": {"spicy_tunisian_food_018": 3, "spicy_tunisian_food_022": 2}, "filters": {"category": "egg dish"}}
+{"id": "q54", "type": "filtered", "mode": "name", "query": "dessert", "relevant": {"tn_026": 3, "tn_027": 3}, "filters": {"max_time_minutes": 30}}

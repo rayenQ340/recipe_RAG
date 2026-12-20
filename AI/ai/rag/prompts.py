@@ -1,6 +1,9 @@
 """All prompt text in one file, so it can be read, reviewed and versioned easily."""
 import json
 
+from langchain_core.messages import SystemMessage
+from langchain_core.prompts import ChatPromptTemplate
+
 from ai.schemas import GeneratedAnswer, RecipeHit, SearchMode, SearchQuery
 
 
@@ -11,22 +14,26 @@ def describe_request(query: SearchQuery) -> str:
 
 
 def format_context(hits: list[RecipeHit]) -> str:
-    """The retrieved recipes; for ingredient searches, also what the user has and lacks for each one."""
+    """
+    The retrieved recipes, numbered [1], [2]... (the numbers the answer cites), with their id and source;
+    for ingredient searches, also what the user has and lacks for each one.
+    """
     blocks = []
-    for hit in hits:
+    for number, hit in enumerate(hits, start=1):
         steps = "\n".join(f"  {i}. {step}" for i, step in enumerate(hit.steps, start=1))
         fit = ""
         if hit.matched_ingredients:
             fit = (f"Uses the user's: {', '.join(hit.matched_ingredients)}\n"
                    f"User still needs: {', '.join(hit.missing_ingredients) or 'nothing'}\n")
-        blocks.append(f"[{hit.id}] {hit.title}\n{fit}Ingredients:\n- " + "\n- ".join(hit.ingredients)
-                      + f"\nSteps:\n{steps}")
+        blocks.append(f"[{number}] {hit.title}\nid: {hit.id} | source: {hit.citation}\n{fit}"
+                      "Ingredients:\n- " + "\n- ".join(hit.ingredients) + f"\nSteps:\n{steps}")
     return "\n\n".join(blocks)
 
 
 # ------------------------------------------------------------------ generator
 GENERATOR_SYSTEM = """You are a cooking assistant inside a recipe search app.
-You answer ONLY from the recipes given in CONTEXT. Each recipe starts with its id in brackets, e.g. [r_123].
+You answer ONLY from the recipes given in CONTEXT. Each recipe starts with its number in brackets, e.g. [1],
+followed by its id and the book it comes from.
 
 Rules:
 1. Choose the single best recipe in CONTEXT for the user's request.
@@ -40,16 +47,31 @@ Rules:
 4. Set "no_match" to true ONLY if no recipe in CONTEXT is the requested dish (name search) or uses any of
    the user's ingredients (ingredient search). Then explain why in "summary".
 5. "source_recipe_ids" must contain the exact ids of the recipes you used.
+6. Cite your sources: put the recipe's number in brackets after the summary, every ingredient and every step,
+   e.g. "Fry the onions in the oil [1]." Use only the numbers shown in CONTEXT.
 
 Return ONLY a JSON object with exactly these keys:
 {"no_match": bool, "recipe_name": str, "summary": str, "source_recipe_ids": [str],
  "ingredients_used": [str], "missing_ingredients": [str], "substitutions": [str],
  "steps": [str], "tips": [str]}
-"ingredients_used" lists the ingredients of the recipe with quantities, e.g. "2 eggs"."""
+"ingredients_used" lists the ingredients of the recipe with quantities, e.g. "2 eggs [1]"."""
 
 
-def build_generator_prompt(query: SearchQuery, hits: list[RecipeHit]) -> str:
-    return f"REQUEST:\n{describe_request(query)}\n\nCONTEXT:\n{format_context(hits)}"
+# LangChain prompt template: the system text is fixed, {request} {context} {note} are filled per search.
+# (A SystemMessage object is not parsed as a template, so the JSON braces above need no escaping.)
+GENERATOR_PROMPT = ChatPromptTemplate.from_messages([
+    SystemMessage(content=GENERATOR_SYSTEM),
+    ("human", "REQUEST:\n{request}\n\nCONTEXT:\n{context}{note}"),
+])
+
+
+def generator_variables(query: SearchQuery, hits: list[RecipeHit], note: str = "") -> dict:
+    return {"request": describe_request(query), "context": format_context(hits), "note": f"\n\n{note}" if note else ""}
+
+
+def build_generator_prompt(query: SearchQuery, hits: list[RecipeHit], note: str = "") -> str:
+    """The user message the generator receives (handy to read in tests and logs)."""
+    return GENERATOR_PROMPT.format_messages(**generator_variables(query, hits, note))[-1].content
 
 
 # ------------------------------------------------------------------ judge
@@ -57,7 +79,8 @@ JUDGE_SYSTEM = """You are a strict evaluator for a recipe assistant built on ret
 You receive the user's request, the retrieved recipes (the ONLY allowed source of facts), and the assistant's answer.
 
 Score each criterion from 1 (very poor) to 5 (excellent):
-- faithfulness: every ingredient, quantity and step is supported by the retrieved recipes; nothing invented.
+- faithfulness: every ingredient, quantity and step is supported by the retrieved recipes; nothing invented;
+  the [n] citations point to the recipe each fact comes from.
 - relevance: the answer addresses what the user asked (the dish they named, or a dish they can make).
 - constraint_adherence: for ingredient requests, it relies on the user's ingredients and honestly lists what is
   missing; for name requests, it returns that dish (or a clearly labeled close variant).
@@ -68,10 +91,15 @@ Return ONLY JSON: {"reasoning": str, "faithfulness": int, "relevance": int,
 "constraint_adherence": int, "completeness": int}"""
 
 
-def build_judge_prompt(query: SearchQuery, answer: GeneratedAnswer, hits: list[RecipeHit]) -> str:
-    return (f"USER REQUEST:\n{describe_request(query)}\n\n"
-            f"RETRIEVED RECIPES:\n{format_context(hits)}\n\n"
-            f"ASSISTANT ANSWER:\n{json.dumps(answer.model_dump(), ensure_ascii=False, indent=2)}")
+JUDGE_PROMPT = ChatPromptTemplate.from_messages([
+    SystemMessage(content=JUDGE_SYSTEM),
+    ("human", "USER REQUEST:\n{request}\n\nRETRIEVED RECIPES:\n{context}\n\nASSISTANT ANSWER:\n{answer}"),
+])
+
+
+def judge_variables(query: SearchQuery, answer: GeneratedAnswer, hits: list[RecipeHit]) -> dict:
+    return {"request": describe_request(query), "context": format_context(hits),
+            "answer": json.dumps(answer.model_dump(), ensure_ascii=False, indent=2)}
 
 
 # ------------------------------------------------------------------ ingestion: PDF -> recipes

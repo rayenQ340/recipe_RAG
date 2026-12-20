@@ -5,6 +5,7 @@ Two layers:
   1. Deterministic checks (free, fast, run on every answer):
        schema_valid       - the generator returned the JSON fields we require
        citation_valid     - source_recipe_ids are non-empty and all come from the retrieved context
+       markers_valid      - the answer has [n] citation markers, all pointing to a context recipe
        ingredient_grounded- share of ingredients in the answer that appear in the cited recipes
        uses_user_ings     - (ingredients mode) the answer uses at least one of the user's ingredients
        missing_honest     - (ingredients mode) every non-staple ingredient the user lacks is listed as missing
@@ -21,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import statistics
 import time
 from pathlib import Path
@@ -51,6 +53,10 @@ def deterministic_checks(case: dict, answer: dict, contexts: list[dict]) -> dict
     ctx_ids = {c["id"] for c in contexts}
     cited = list(answer.get("source_recipe_ids", []))
     checks["citation_valid"] = bool(cited) and all(c in ctx_ids for c in cited)
+
+    texts = [answer.get("summary", ""), *answer.get("steps", []), *answer.get("ingredients_used", [])]
+    markers = [int(n) for t in texts for n in re.findall(r"\[(\d{1,2})\]", t)]
+    checks["markers_valid"] = bool(markers) and all(1 <= n <= len(contexts) for n in markers)
 
     cited_ings = [i for c in contexts if c["id"] in cited for i in c.get("ingredients", [])]
     used = answer.get("ingredients_used", [])
@@ -142,7 +148,9 @@ def run(generate_fn: GenerateFn, testset: list[dict], judge: "AppJudge | None") 
         latency = (time.perf_counter() - t0) * 1000
         answer, contexts = gen["answer"], gen["contexts"]
         row = {"id": case["id"], "mode": case["mode"], "latency_ms": round(latency, 1),
-               "checks": deterministic_checks(case, answer, contexts), "answer": answer}
+               "checks": deterministic_checks(case, answer, contexts), "answer": answer,
+               "generations": gen.get("generations", 1),
+               "contexts": [{k: c.get(k) for k in ("id", "title", "ingredients", "steps")} for c in contexts]}
         if judge is not None:
             row["judge"] = judge.judge(case, answer, contexts)
         if "human_scores" in case:
@@ -153,8 +161,9 @@ def run(generate_fn: GenerateFn, testset: list[dict], judge: "AppJudge | None") 
         vals = [r["checks"][key] for r in rows if r["checks"].get(key) is not None]
         return round(statistics.mean(float(v) for v in vals), 4) if vals else None
 
-    summary = {k: rate(k) for k in ("schema_valid", "citation_valid", "ingredient_grounded",
+    summary = {k: rate(k) for k in ("schema_valid", "citation_valid", "markers_valid", "ingredient_grounded",
                                     "uses_user_ings", "missing_honest", "expected_hit", "no_match")}
+    summary["retry_rate"] = round(statistics.mean(r["generations"] > 1 for r in rows), 4) if rows else None
     judged = [r for r in rows if "judge" in r and "error" not in r["judge"]]
     if judged:
         summary["judge"] = {c: round(statistics.mean(r["judge"][c] for r in judged), 3) for c in JUDGE_CRITERIA}
@@ -174,7 +183,8 @@ def run(generate_fn: GenerateFn, testset: list[dict], judge: "AppJudge | None") 
 def print_summary(report: dict) -> None:
     s = report["summary"]
     print("\nDeterministic checks (rate over applicable cases)")
-    for k in ("schema_valid", "citation_valid", "ingredient_grounded", "uses_user_ings", "missing_honest", "expected_hit"):
+    for k in ("schema_valid", "citation_valid", "markers_valid", "ingredient_grounded", "uses_user_ings",
+              "missing_honest", "expected_hit"):
         if s.get(k) is not None:
             print(f"  {k:<22}{s[k]:.3f}")
     if "judge" in s:
@@ -188,13 +198,14 @@ def print_summary(report: dict) -> None:
     print()
 
 
-def build_generate_fn(runtime) -> GenerateFn:
-    """Runs the real RAGPipeline.answer() (retrieval + rerank + Groq generator)."""
+def build_generate_fn(runtime, allow_retry: bool = True) -> GenerateFn:
+    """Runs the real RAGPipeline.answer() (the LangGraph graph: retrieval + rerank + Groq generator + check)."""
     from evaluation.runtime import case_to_query
 
     def fn(case: dict) -> dict:
-        answer, hits = runtime.run(runtime.c.pipeline.answer(case_to_query(case)))
-        return {"answer": answer.model_dump(), "contexts": [hit.model_dump() for hit in hits]}
+        out = runtime.run(runtime.c.pipeline.answer(case_to_query(case), allow_retry=allow_retry))
+        return {"answer": out.answer.model_dump(), "contexts": [hit.model_dump() for hit in out.hits],
+                "generations": out.generations}
     return fn
 
 

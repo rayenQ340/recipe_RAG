@@ -13,4 +13,5 @@ class IngredientRetriever:
         ingredients = normalize_list(query.ingredients)
         if not ingredients:
             return []
-        return [Candidate(rid, score) for rid, score in await self._store.ingredient_overlap_search(ingredients, limit=k)]
+        return [Candidate(rid, score) for rid, score in await self._store.ingredient_overlap_search(
+            ingredients, limit=k, filters=query.filters)]

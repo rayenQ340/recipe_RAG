@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.api.routes import auth, recipes
+from app.api.routes import auth, chef, recipes
 from app.core.config import get_settings
 from app.db.mongo import create_client, ensure_indexes
 from app.repositories.user_repository import MongoUserRepository, UserRepository
@@ -47,6 +47,7 @@ def create_app(users: UserRepository | None = None, ai: AIClient | None = None) 
     # The Next.js app forwards /api/* here, so the browser sees a single origin: no CORS needed.
     app.include_router(auth.router, prefix="/api")
     app.include_router(recipes.router, prefix="/api")
+    app.include_router(chef.router, prefix="/api")
 
     @app.get("/api/health", tags=["health"])
     async def health():

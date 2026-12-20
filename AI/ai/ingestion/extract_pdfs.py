@@ -22,7 +22,7 @@ from ai.config import Settings, get_settings
 from ai.ingestion.layout_parser import parse_layout
 from ai.ingestion.llm_extractor import LLMRecipeExtractor
 from ai.ingestion.recipe_merge import full_title, merge_recipes
-from ai.rag.llm import GroqJSONClient, LLMConfigError
+from ai.rag.llm import JSONLLM, LLMConfigError, make_chat_model
 
 
 def read_pages(pdf_path: Path) -> list[str]:
@@ -35,10 +35,16 @@ def book_slug(pdf_path: Path, max_words: int = 3) -> str:
     return "_".join(words[:max_words]) or "book"
 
 
+def book_title(pdf_path: Path) -> str:
+    """'411fd3d1-Spicy_Tunisian_Food (1).pdf' -> 'Spicy Tunisian Food' (shown in citations)."""
+    stem = re.sub(r"^[0-9a-f]{6,}-", "", pdf_path.stem)
+    return re.sub(r"\s*\(\d+\)$", "", stem).replace("_", " ").strip()
+
+
 def to_recipe_file(recipes: list[dict], pdf_path: Path, method: str) -> list[dict]:
-    """The format read by ai.ingestion.ingest (same as data/recipes/*.json)."""
+    """The format read by ai.ingestion.ingest (same as data/recipes/*.json). book + pages are used for citations."""
     slug = book_slug(pdf_path)
-    pages = lambda r: f", pages {r['pages']}" if r.get("pages") else ""
+    book = book_title(pdf_path)
     return [{
         "id": f"{slug}_{i:03d}",
         "title": full_title(r),
@@ -46,7 +52,9 @@ def to_recipe_file(recipes: list[dict], pdf_path: Path, method: str) -> list[dic
         "ingredients": r["ingredients"],
         "ingredient_names": r.get("ingredient_names") or [],
         "steps": r["steps"],
-        "source": f"{pdf_path.stem.replace('_', ' ')}{pages(r)} ({method})",
+        "book": book,
+        "pages": r.get("pages", ""),
+        "source": f"{book} ({method})",
     } for i, r in enumerate(recipes, start=1)]
 
 
@@ -57,8 +65,8 @@ async def extract_book(pdf_path: Path, settings: Settings, window_pages: int) ->
         print(f"  layout parser: {len(found)} recipes (no LLM needed)")
         return to_recipe_file(merge_recipes(found), pdf_path, "layout")
 
-    llm = GroqJSONClient(settings.groq_generator_api_key, settings.extraction_model, temperature=0.0,
-                         max_retries=4, max_completion_tokens=16384, reasoning_effort="low")
+    llm = JSONLLM(make_chat_model(settings.groq_generator_api_key, settings.extraction_model, temperature=0.0,
+                                  max_tokens=16384, reasoning_effort="low", max_retries=4))
     extractor = LLMRecipeExtractor(llm, settings.extracted_dir, window_pages=window_pages)
     found = await extractor.extract(pages, book_slug(pdf_path))
     return None if found is None else to_recipe_file(merge_recipes(found), pdf_path, "llm")

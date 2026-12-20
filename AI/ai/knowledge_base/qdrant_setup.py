@@ -15,7 +15,13 @@ from ai.config import Settings
 from ai.rag.ingredients import search_terms
 
 _NAMESPACE = uuid.UUID("6f1c2b8e-5a4d-4c3b-9e2f-1a7d8c9b0e3f")  # same recipe id -> same point id
-PAYLOAD_FIELDS = ("title", "description", "ingredients", "ingredients_normalized", "steps", "source")
+PAYLOAD_FIELDS = ("title", "description", "ingredients", "ingredients_normalized", "steps", "source",
+                  # metadata (see metadata.py): citations and filters
+                  "book", "chapter", "pages", "local_name", "category", "heat", "vegetarian", "servings", "time_minutes")
+# Payload indexes: fast filters on the server (embedded Qdrant ignores them and filters by scanning).
+FILTER_INDEXES = {"category": PayloadSchemaType.KEYWORD, "book": PayloadSchemaType.KEYWORD,
+                  "vegetarian": PayloadSchemaType.BOOL, "heat": PayloadSchemaType.INTEGER,
+                  "time_minutes": PayloadSchemaType.INTEGER}
 
 
 def _client_args(settings: Settings) -> dict:
@@ -39,7 +45,7 @@ def point_id(recipe_id: str) -> str:
 
 def recipe_to_point(recipe: dict, vector: list[float]) -> PointStruct:
     """recipe: dict with "id" and the Recipe fields. Views start at 0."""
-    payload = {"recipe_id": recipe["id"], **{k: recipe.get(k, "") for k in PAYLOAD_FIELDS}, "views": 0,
+    payload = {"recipe_id": recipe["id"], **{k: recipe.get(k) for k in PAYLOAD_FIELDS if k in recipe}, "views": 0,
                "ingredient_terms": search_terms(recipe["ingredients_normalized"])}
     return PointStruct(id=point_id(recipe["id"]), vector=vector, payload=payload)
 
@@ -58,3 +64,5 @@ def ensure_collection(client: QdrantClient, settings: Settings, recreate: bool =
     # Fast "recipes containing any of these ingredients" filters, and "most viewed first" ordering.
     client.create_payload_index(name, "ingredient_terms", field_schema=PayloadSchemaType.KEYWORD)
     client.create_payload_index(name, "views", field_schema=PayloadSchemaType.INTEGER)
+    for field, schema in FILTER_INDEXES.items():
+        client.create_payload_index(name, field, field_schema=schema)

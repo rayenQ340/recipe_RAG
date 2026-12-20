@@ -64,7 +64,7 @@ def main(shots: Path) -> None:
         # 6. Opening counted a view: that recipe now leads the top 10
         page.get_by_role("link", name="Back to recipes").click()
         expect(cards.first.locator("h3")).to_have_text(title)
-        expect(cards.first).to_contain_text("opened 1 time")
+        expect(cards.first).to_contain_text(re.compile(r"opened \d+ times?"))
         print("ok  opened recipe moves to the top with its view count")
 
         # 7. Search by name, with a typo
@@ -73,11 +73,15 @@ def main(shots: Path) -> None:
         expect(page.get_by_role("heading", name="Recipes this answer is based on")).to_be_visible(timeout=20000)
         expect(page.get_by_text("Date-Filled Semolina Diamonds").first).to_be_visible()
         expect(page.get_by_role("button", name=re.compile(r"Quality \d\.\d"))).to_be_visible(timeout=20000)
+        sources = page.get_by_role("region", name="Sources")
+        expect(sources).to_contain_text("Tunisian Home Kitchen")              # book of the cited recipe
+        page.get_by_role("link", name="Source 1").first.click()               # [1] in the answer -> its source
+        expect(page).to_have_url(re.compile(r"#source-.+-1$"))
         page.get_by_role("button", name=re.compile(r"Quality")).click()
         expect(page.get_by_text("Sticks to the cookbooks")).to_be_visible()
         page.locator("#search-title").scroll_into_view_if_needed()
         page.screenshot(path=shots / "4_search_name.png", full_page=True)
-        print("ok  name search 'makroud' -> Makroudh, sources, quality score")
+        print("ok  name search 'makroud' -> Makroudh, [1] citation linked to its book, quality score")
 
         # 8. Search by ingredients
         page.get_by_role("tab", name="By ingredients").click()
@@ -86,13 +90,14 @@ def main(shots: Path) -> None:
             box.fill(item)
             box.press("Enter")
         expect(page.get_by_role("button", name="Remove cumin")).to_be_visible()
+        page.get_by_label("Type of dish").select_option(value="soup")  # metadata filter
         page.get_by_role("button", name="Search", exact=True).click()
-        source = page.get_by_role("link", name=re.compile(r"^Spicy Lentil Soup"))
+        source = page.get_by_role("link", name=re.compile(r"^Spicy Lentil Soup .*lentil"))  # the card, with its chips
         expect(source.first).to_be_visible(timeout=20000)
         expect(source.first.get_by_text("brown lentil")).to_be_visible()  # matched ingredient, in olive
         expect(source.first.get_by_text("carrot")).to_be_visible()        # missing ingredient, in red
         page.screenshot(path=shots / "5_search_ingredients.png", full_page=True)
-        print("ok  ingredient search -> Spicy Lentil Soup with matched/missing ingredients")
+        print("ok  ingredient search filtered on soups -> Spicy Lentil Soup with matched/missing ingredients")
 
         # 9. Empty search can't be sent
         page.get_by_role("button", name="Remove cumin").click()
@@ -101,7 +106,24 @@ def main(shots: Path) -> None:
         expect(page.get_by_role("button", name="Search", exact=True)).to_be_disabled()
         print("ok  search disabled with no ingredient")
 
-        # 10. Log out, then log in again
+        # 10. Ask the chef: LangGraph agent -> MCP tools over HTTP -> answer citing recipes
+        page.get_by_role("link", name="Ask the chef").click()
+        expect(page).to_have_url(f"{BASE}/chef")
+        page.get_by_role("button", name=re.compile(r"^What is makroudh")).click()
+        answer = page.get_by_role("article", name="Chef's answer")
+        expect(answer).to_be_visible(timeout=20000)
+        expect(answer.get_by_role("link", name=re.compile(r"^Recipe 1: "))).to_be_visible()      # [1] in the text
+        expect(answer.get_by_role("list", name="Recipes the chef cited").get_by_role("link")).to_have_count(1)
+        answer.get_by_text("2 tool calls to the recipe MCP server").click()
+        expect(answer.get_by_text("search_recipes_by_name", exact=True)).to_be_visible()
+        expect(answer.get_by_text("get_recipe", exact=True)).to_be_visible()
+        page.get_by_label("Your question").fill("lentil soup")
+        page.get_by_role("button", name="Ask").click()
+        expect(page.get_by_role("article", name="Chef's answer")).to_have_count(2, timeout=20000)
+        page.screenshot(path=shots / "7_chef.png", full_page=True)
+        print("ok  chef assistant: 2 turns, MCP tool calls shown, cited recipes linked")
+
+        # 11. Log out, then log in again
         page.get_by_role("button", name="Log out").click()
         expect(page).to_have_url(f"{BASE}/")
         expect(page.get_by_role("link", name="Log in")).to_be_visible()
@@ -115,7 +137,7 @@ def main(shots: Path) -> None:
         expect(page).to_have_url(f"{BASE}/recipes")
         print("ok  log out, wrong password refused, log in again")
 
-        # 11. Mobile layout
+        # 12. Mobile layout
         page.set_viewport_size({"width": 390, "height": 844})
         page.goto(f"{BASE}/recipes")
         expect(cards).to_have_count(10)

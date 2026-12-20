@@ -1,5 +1,7 @@
 // Every call from the website goes to the backend through this file (Next.js forwards /api/* to it).
-import type { Judgement, Recipe, RecipeCardData, SearchMode, SearchResult, User } from "@/lib/types";
+import type {
+  ChatMessage, ChatReply, Facets, Judgement, Recipe, RecipeCardData, SearchFilters, SearchMode, SearchResult, User,
+} from "@/lib/types";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -44,8 +46,13 @@ export const api = {
 
   topRecipes: (limit = 10) => request<RecipeCardData[]>(`/recipes/top?limit=${limit}`),
   recipe: (id: string) => request<Recipe>(`/recipes/${encodeURIComponent(id)}`),
+  facets: () => request<Facets>("/recipes/facets"),
 
-  search: (mode: SearchMode, value: string | string[]) =>
-    post<SearchResult>("/search", mode === "name" ? { mode, query: value } : { mode, ingredients: value }),
+  search: (mode: SearchMode, value: string | string[], filters: SearchFilters = {}) =>
+    post<SearchResult>("/search", {
+      ...(mode === "name" ? { mode, query: value } : { mode, ingredients: value }),
+      filters,
+    }),
   judgement: (queryId: string) => request<Judgement>(`/judgements/${queryId}`),
+  chat: (messages: ChatMessage[]) => post<ChatReply>("/chat", { messages }),
 };

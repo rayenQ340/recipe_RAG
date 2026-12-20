@@ -3,10 +3,11 @@
 import { useState, type FormEvent } from "react";
 
 import { ErrorMessage } from "@/components/ErrorMessage";
+import { FilterBar } from "@/components/FilterBar";
 import { IngredientInput } from "@/components/IngredientInput";
 import { SearchAnswer } from "@/components/SearchAnswer";
 import { useSearch } from "@/hooks/useSearch";
-import type { SearchMode } from "@/lib/types";
+import type { SearchFilters, SearchMode } from "@/lib/types";
 
 const MODES: { mode: SearchMode; label: string }[] = [
   { mode: "name", label: "By name" },
@@ -18,13 +19,14 @@ export function SearchPanel() {
   const [mode, setMode] = useState<SearchMode>("name");
   const [query, setQuery] = useState("");
   const [ingredients, setIngredients] = useState<string[]>([]);
+  const [filters, setFilters] = useState<SearchFilters>({});
   const { result, loading, error, search } = useSearch();
 
   const ready = mode === "name" ? query.trim().length >= 2 : ingredients.length > 0;
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (ready) search(mode, mode === "name" ? query.trim() : ingredients);
+    if (ready) search(mode, mode === "name" ? query.trim() : ingredients, filters);
   }
 
   return (
@@ -55,6 +57,7 @@ export function SearchPanel() {
             {loading ? "Searching…" : "Search"}
           </button>
         </div>
+        <FilterBar value={filters} onChange={setFilters} />
       </form>
 
       <ErrorMessage message={error} />

@@ -29,8 +29,11 @@ MIN_RECIPES = 3
 MIN_SUCCESS_SHARE = 0.8  # at least 80% of the INGREDIENTS markers must give a complete recipe
 
 
-def _clean_lines(pages: list[str]) -> list[str]:
-    """Join the pages and drop running headers/footers (lines repeated on most pages) and page numbers."""
+def _clean_lines(pages: list[str]) -> tuple[list[str], list[int]]:
+    """
+    Join the pages and drop running headers/footers (lines repeated on most pages) and page numbers.
+    Returns the lines and, for each line, the page it is on (1-based), so recipes can cite their pages.
+    """
     per_page = [[l.strip() for l in p.splitlines() if l.strip()] for p in pages]
     # Headers and footers sit in the first/last 2 lines of a page and repeat on most pages
     # (digits masked, so "My Book Page 6" and "My Book Page 7" count as the same line).
@@ -40,7 +43,9 @@ def _clean_lines(pages: list[str]) -> list[str]:
     edges = Counter(mask(l) for lines in per_page for l in set(lines[:2] + lines[-2:]))
     repeated = {m for m, n in edges.items() if len(pages) >= 4 and n >= len(pages) * 0.5
                 and not INGREDIENTS_MARK.match(m) and not METHOD_MARK.match(m)}
-    return [l for lines in per_page for l in lines if mask(l) not in repeated and not PAGE_NUMBER.match(l)]
+    kept = [(l, page) for page, lines in enumerate(per_page, start=1) for l in lines
+            if mask(l) not in repeated and not PAGE_NUMBER.match(l)]
+    return [l for l, _ in kept], [page for _, page in kept]
 
 
 def _is_chapter_heading(line: str) -> bool:
@@ -93,7 +98,7 @@ def _parse_one(lines: list[str], mark: int, end: int) -> dict | None:
 
 
 def parse_layout(pages: list[str]) -> list[dict] | None:
-    lines = _clean_lines(pages)
+    lines, line_pages = _clean_lines(pages)
     marks = [i for i, l in enumerate(lines) if INGREDIENTS_MARK.match(l)]
     if len(marks) < MIN_RECIPES:
         return None
@@ -110,7 +115,8 @@ def parse_layout(pages: list[str]) -> list[dict] | None:
             end -= 1
         recipe = _parse_one(lines, mark, end)
         if recipe:
-            recipes.append(recipe)
+            first, last = line_pages[starts[n]], line_pages[end - 1]
+            recipes.append({**recipe, "pages": str(first) if first == last else f"{first}-{last}"})
 
     if len(recipes) < MIN_RECIPES or len(recipes) < MIN_SUCCESS_SHARE * len(marks):
         return None

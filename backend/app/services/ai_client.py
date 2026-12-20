@@ -43,6 +43,9 @@ class AIClient:
     async def top_recipes(self, limit: int) -> list[dict]:
         return await self._call("GET", "/recipes/top", params={"limit": limit})
 
+    async def facets(self) -> dict:
+        return await self._call("GET", "/recipes/facets")
+
     async def recipe(self, recipe_id: str) -> dict:
         return await self._call("GET", f"/recipes/{recipe_id}")
 
@@ -51,6 +54,9 @@ class AIClient:
 
     async def search(self, body: dict) -> dict:
         return await self._call("POST", "/search", json=body)
+
+    async def chat(self, body: dict) -> dict:
+        return await self._call("POST", "/chat", json=body)
 
     async def judgement(self, query_id: str) -> dict:
         return await self._call("GET", f"/judgements/{query_id}")

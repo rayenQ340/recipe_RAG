@@ -9,4 +9,4 @@ class TitleRetriever:
         self._index = index
 
     async def search(self, query: SearchQuery, k: int) -> list[Candidate]:
-        return [Candidate(rid, score) for rid, score in await self._index.search(query.query, limit=k)]
+        return [Candidate(rid, score) for rid, score in await self._index.search(query.query, limit=k, filters=query.filters)]

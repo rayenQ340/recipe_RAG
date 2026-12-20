@@ -12,4 +12,4 @@ class VectorRetriever:
 
     async def search(self, query: SearchQuery, k: int) -> list[Candidate]:
         vector = await self._embedder.embed_query(query.as_text())
-        return [Candidate(rid, score) for rid, score in await self._store.vector_search(vector, limit=k)]
+        return [Candidate(rid, score) for rid, score in await self._store.vector_search(vector, limit=k, filters=query.filters)]

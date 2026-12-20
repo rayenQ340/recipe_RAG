@@ -1,0 +1,23 @@
+# Ragas evaluation (evaluation/ragas_eval.py). Install in two steps, from the AI folder:
+#   pip install --no-deps "ragas>=0.4,<0.5"
+#   pip install -r requirements-eval.txt
+# Ragas' own dependency list includes scikit-network, which has no ready-made package for every Python
+# version (on Windows it then needs the Microsoft C++ build tools). Only Ragas' test-set generator uses it,
+# not our metrics, so it is left out below: the other dependencies of Ragas 0.4.
+appdirs
+datasets>=4.0
+diskcache>=5.6.3
+instructor
+langchain
+langchain-community
+langchain-openai
+nest-asyncio
+networkx
+openai>=1.0
+pillow>=10.4
+requests
+rich
+tenacity
+tiktoken
+tqdm
+typer

@@ -13,7 +13,7 @@ import asyncio
 import json
 from pathlib import Path
 
-from ai.rag.llm import GroqJSONClient, LLMConfigError, LLMError
+from ai.rag.llm import JSONLLM, LLMConfigError, LLMError
 from ai.rag.prompts import EXTRACTION_SYSTEM, build_extraction_prompt
 
 MIN_WINDOW_CHARS = 200  # skip windows with almost no text (covers, photo pages)
@@ -37,7 +37,7 @@ def is_complete(recipe: dict) -> bool:
 
 
 class LLMRecipeExtractor:
-    def __init__(self, llm: GroqJSONClient, progress_dir: Path, delay_s: float = 2.0, window_pages: int = 3):
+    def __init__(self, llm: JSONLLM, progress_dir: Path, delay_s: float = 2.0, window_pages: int = 3):
         self._llm = llm
         self._progress_dir = progress_dir
         self._delay_s = delay_s  # pause between calls, to stay under Groq's free-tier limits

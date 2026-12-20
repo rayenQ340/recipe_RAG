@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 import { ErrorMessage } from "@/components/ErrorMessage";
 import { api } from "@/lib/api";
-import { readDescription, splitTitle, tileClass } from "@/lib/recipes";
+import { printedIn, readDescription, recipeFacts, splitTitle, tileClass } from "@/lib/recipes";
 import type { Recipe } from "@/lib/types";
 
 /** How to cook one recipe: ingredients and numbered steps. */
@@ -23,7 +23,8 @@ export default function RecipePage() {
   if (!recipe) return <p className="text-ink/60">Loading the recipe…</p>;
 
   const { name, local } = splitTitle(recipe.title);
-  const { facts, note } = readDescription(recipe.description);
+  const { note } = readDescription(recipe.description);
+  const facts = recipeFacts(recipe);
 
   return (
     <article>
@@ -53,7 +54,7 @@ export default function RecipePage() {
             ))}
           </ol>
           {note && <p className="mt-8 rounded-md border-l-4 border-door bg-white px-4 py-3 text-ink/80">{note}</p>}
-          {recipe.source && <p className="mt-4 text-sm text-ink/55">From {recipe.source}</p>}
+          <p className="mt-4 text-sm text-ink/55">Source: {printedIn(recipe)}</p>
         </section>
       </div>
     </article>

@@ -21,6 +21,8 @@ def fake_ai(request: httpx.Request) -> httpx.Response:
         return httpx.Response(200, json=[{"id": f"r{i}"} for i in range(int(request.url.params["limit"]))])
     if path == "/recipes/missing":
         return httpx.Response(404, json={"detail": "Recipe not found"})
+    if path == "/recipes/facets":
+        return httpx.Response(200, json={"categories": [{"value": "soup", "count": 9}], "books": []})
     if path.endswith("/views"):
         return httpx.Response(204)
     if path.startswith("/recipes/"):
@@ -30,6 +32,8 @@ def fake_ai(request: httpx.Request) -> httpx.Response:
         if body.get("query") == "llm-down":
             return httpx.Response(502, json={"detail": "The language model is unavailable"})
         return httpx.Response(200, json={"query_id": "q1", "echo": body})
+    if path == "/chat":
+        return httpx.Response(200, json={"reply": "Try Makroudh [tn_021].", "echo": json.loads(request.content)})
     if path == "/judgements/q1":
         return httpx.Response(200, json={"query_id": "q1", "status": "done", "overall": 4.0})
     return httpx.Response(404, json={"detail": "Not Found"})
@@ -81,9 +85,19 @@ def test_forwards_to_the_ai_service_and_counts_views(client):
     assert len(client.get("/api/recipes/top").json()) == 10
     assert client.get("/api/recipes/tn_021").json()["id"] == "tn_021"
     assert ("POST", "/recipes/tn_021/views") in AI_CALLS  # opening a recipe counts a view
-    body = {"mode": "ingredients", "ingredients": ["eggs"]}
+    body = {"mode": "ingredients", "ingredients": ["eggs"], "filters": {"vegetarian": True}}
     assert client.post("/api/search", json=body).json()["echo"] == body
+    AI_CALLS.clear()
+    assert client.get("/api/recipes/facets").json()["categories"][0]["value"] == "soup"
+    assert AI_CALLS == [("GET", "/recipes/facets")]  # not mistaken for a recipe id, and not counted as a view
     assert client.get("/api/judgements/q1").json()["overall"] == 4.0
+
+
+def test_chef_chat_is_protected_and_forwarded(client):
+    body = {"messages": [{"role": "user", "content": "something sweet"}]}
+    assert client.post("/api/chat", json=body).status_code == 401
+    register(client)
+    assert client.post("/api/chat", json=body).json()["echo"] == body
 
 
 def test_ai_errors_are_passed_on_clearly(client):

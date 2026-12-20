@@ -25,6 +25,18 @@ class Settings(BaseSettings):
     judge_model: str = "qwen/qwen3.8-27b"      # a different family than the generator
     extraction_model: str = "openai/gpt-oss-20b"
 
+    # --- Ragas evaluation (judge key): the model Ragas uses to split claims and give verdicts
+    ragas_model: str = "openai/gpt-oss-20b"
+
+    # --- Chef assistant (tool-calling agent, generator key) and the MCP server it calls
+    agent_model: str = "openai/gpt-oss-120b"     # must support tool calling on Groq
+    mcp_url: str = "http://127.0.0.1:8001/mcp"   # this service's own MCP endpoint
+    # Host headers accepted by the MCP endpoint (protection against DNS rebinding). "ai:*" is for Docker.
+    mcp_allowed_hosts: list[str] = ["localhost", "localhost:*", "127.0.0.1", "127.0.0.1:*", "ai:*"]
+    # Browser pages allowed to call it (requests without an Origin header, like the agent's, always pass):
+    # the MCP Inspector's web UI.
+    mcp_allowed_origins: list[str] = ["http://localhost:6274", "http://127.0.0.1:6274"]
+
     # --- Local models (downloaded once from Hugging Face, then cached)
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_dim: int = 384

@@ -8,7 +8,16 @@ export interface User {
   email: string;
 }
 
-export interface RecipeCardData {
+/** Metadata computed at ingest (AI/ai/knowledge_base/metadata.py): used for filters and citations. */
+export interface RecipeMeta {
+  book: string;
+  category: string;
+  heat: number; // 0 (not spicy) to 5
+  vegetarian: boolean;
+  time_minutes: number | null;
+}
+
+export interface RecipeCardData extends RecipeMeta {
   id: string;
   title: string;
   description: string;
@@ -19,7 +28,7 @@ export interface RecipeCardData {
   views: number;
 }
 
-export interface Recipe {
+export interface Recipe extends RecipeMeta {
   id: string;
   title: string;
   description: string;
@@ -28,6 +37,39 @@ export interface Recipe {
   steps: string[];
   source: string;
   views: number;
+  chapter: string;
+  pages: string;
+  local_name: string;
+  servings: string;
+}
+
+export interface SearchFilters {
+  category?: string;
+  book?: string;
+  vegetarian?: boolean;
+  max_heat?: number;
+  max_time_minutes?: number;
+}
+
+export interface Facet {
+  value: string;
+  count: number;
+}
+
+export interface Facets {
+  categories: Facet[];
+  books: Facet[];
+}
+
+/** A source of the answer: the [number] in the answer text points to this recipe and book page. */
+export interface Citation {
+  number: number;
+  recipe_id: string;
+  title: string;
+  book: string;
+  chapter: string;
+  pages: string;
+  text: string;
 }
 
 export interface RecipeHit extends Recipe {
@@ -53,6 +95,8 @@ export interface SearchResult {
   mode: SearchMode;
   answer: GeneratedAnswer;
   recipes: RecipeHit[];
+  citations: Citation[];
+  trace: string[]; // LangGraph steps that ran, in order
 }
 
 export interface JudgeScores {
@@ -70,4 +114,35 @@ export interface Judgement {
   overall: number | null;
   judge_model: string;
   error: string | null;
+}
+
+// ---------------------------------------------------------------- chef assistant (LangGraph agent + MCP tools)
+export interface RecipeSummary {
+  id: string;
+  title: string;
+  category: string;
+  book: string;
+  source: string; // "Spicy Tunisian Food, p. 12"
+  time_minutes: number | null;
+  heat: number;
+  vegetarian: boolean;
+  ingredients: string[];
+  you_have: string[];
+  you_still_need: string[];
+}
+
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface ToolCall {
+  tool: string;
+  args: Record<string, unknown>;
+}
+
+export interface ChatReply {
+  reply: string; // recipe ids in brackets, e.g. "[tn_021]", become links
+  recipes: RecipeSummary[];
+  tool_calls: ToolCall[];
 }

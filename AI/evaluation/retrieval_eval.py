@@ -6,7 +6,8 @@ Measures, per pipeline config (e.g. vector_only / hybrid / hybrid_rerank):
   - Ingredient coverage@k and missing@k        (ingredient mode only: does the top-k actually use
                                                  what the user has, and how much is missing?)
   - Latency p50 / p95
-and breaks every metric down by mode ("name" vs "ingredients").
+and breaks every metric down by mode ("name" vs "ingredients") and by query type (exact, typo, local_name,
+description, ingredients, filtered: the "type" field of each test case).
 
 Usage (from the AI folder, with the recipes ingested into Qdrant):
   python -m evaluation.retrieval_eval
@@ -124,19 +125,21 @@ def _mean_rows(rows: list[dict]) -> dict:
 def run(retrieve_fn: RetrieveFn, testset: list[dict], configs: list[str]) -> dict:
     report = {"configs": {}, "n_cases": len(testset)}
     for config in configs:
-        per_query, latencies, by_mode = [], [], defaultdict(list)
+        per_query, latencies, by_mode, by_type = [], [], defaultdict(list), defaultdict(list)
         for case in testset:
             t0 = time.perf_counter()
             results = retrieve_fn(case, config)
             latencies.append((time.perf_counter() - t0) * 1000)
             row = evaluate_case(case, results)
             by_mode[case["mode"]].append(row)
+            by_type[case.get("type", case["mode"])].append(row)
             per_query.append({"id": case["id"], "mode": case["mode"],
                               "retrieved": [r["id"] for r in results[:max(KS)]], **row})
         lat = sorted(latencies)
         report["configs"][config] = {
             "overall": _mean_rows([{k: v for k, v in q.items() if isinstance(v, float)} for q in per_query]),
             "by_mode": {m: _mean_rows(rows) for m, rows in by_mode.items()},
+            "by_type": {t: {**_mean_rows(rows), "n": len(rows)} for t, rows in by_type.items()},
             "latency_ms": {"p50": round(lat[len(lat) // 2], 1), "p95": round(lat[int(len(lat) * 0.95) - 1 if len(lat) > 1 else 0], 1)},
             # Worst queries first: these are the ones to read by hand.
             "failures": sorted(per_query, key=lambda q: (q["mrr"], q["recall@10"]))[:10],
@@ -163,12 +166,12 @@ def save_report(report: dict, out: str | Path, mongo_db=None) -> None:
 
 
 # ---------------------------------------------------------------- wiring
-def build_retrieve_fn() -> RetrieveFn:
-    """Runs the real RAGPipeline.retrieve() for each config (needs MongoDB with ingested recipes)."""
+def build_retrieve_fn(runtime=None) -> RetrieveFn:
+    """Runs the real RAGPipeline.retrieve() for each config (needs Qdrant with the recipes ingested)."""
     from ai.rag.pipeline import RetrievalConfig
     from evaluation.runtime import EvalRuntime, case_to_query
 
-    runtime = EvalRuntime()
+    runtime = runtime or EvalRuntime()
 
     def fn(case: dict, config: str) -> list[dict]:
         hits = runtime.run(runtime.c.pipeline.retrieve(case_to_query(case), RetrievalConfig(config), top_k=max(KS)))

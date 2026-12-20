@@ -15,6 +15,12 @@ async def top_recipes(limit: int = Query(10, ge=1, le=50), ai: AIClient = Depend
     return await ai.top_recipes(limit)
 
 
+@router.get("/recipes/facets")
+async def facets(ai: AIClient = Depends(get_ai)) -> Any:
+    """Categories and books with their recipe counts, for the search filters."""
+    return await ai.facets()
+
+
 @router.get("/recipes/{recipe_id}")
 async def recipe(recipe_id: str, background: BackgroundTasks, ai: AIClient = Depends(get_ai)) -> Any:
     """Full recipe (how to cook it). Opening it counts as a view, recorded after the response."""
@@ -25,7 +31,8 @@ async def recipe(recipe_id: str, background: BackgroundTasks, ai: AIClient = Dep
 
 @router.post("/search")
 async def search(body: dict = Body(..., examples=[{"mode": "name", "query": "makroudh"},
-                                                  {"mode": "ingredients", "ingredients": ["eggs", "spinach"]}]),
+                                                  {"mode": "ingredients", "ingredients": ["eggs", "spinach"],
+                                                   "filters": {"vegetarian": True, "max_heat": 2}}]),
                  ai: AIClient = Depends(get_ai)) -> Any:
     """RAG search by name or by ingredients. The AI service validates the body."""
     return await ai.search(body)
